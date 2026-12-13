@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar kWhere",
+        "description": "En la app kWhere, abre Perfil → Home Assistant y crea una clave para la integración. Instrucciones: {help_url}",
+        "data": {
+          "api_key": "Clave"
+        },
+        "data_description": {
+          "api_key": "Empieza por kwha_. Requiere kWhere Premium."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Introducir una clave nueva",
+        "description": "La clave ya no funciona, probablemente porque se creó una nueva en la app o se revocó. Crea una clave para la integración en la app y pégala aquí.",
+        "data": {
+          "api_key": "Clave"
+        },
+        "data_description": {
+          "api_key": "Empieza por kwha_. Requiere kWhere Premium."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar la clave",
+        "description": "Pega una clave nueva de la misma cuenta de kWhere.",
+        "data": {
+          "api_key": "Clave"
+        },
+        "data_description": {
+          "api_key": "Empieza por kwha_. Requiere kWhere Premium."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "La clave es desconocida o se ha revocado.",
+      "missing_scope": "Esta clave solo permite comunicar cargas. Crea una clave para la integración en la app.",
+      "premium_required": "La integración requiere kWhere Premium.",
+      "cannot_connect": "No se puede contactar con el servidor de kWhere.",
+      "unknown": "Error inesperado."
+    },
+    "abort": {
+      "already_configured": "Esta cuenta de kWhere ya está configurada.",
+      "reauth_successful": "La clave se ha actualizado.",
+      "reconfigure_successful": "La clave se ha actualizado.",
+      "wrong_account": "La clave pertenece a otra cuenta de kWhere."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vehículos",
+        "description": "Solo aparecen los coches que la app ya ha compartido.",
+        "data": {
+          "vehicles": "Mostrar estos vehículos"
+        }
+      },
+      "meter": {
+        "title": "Contador del wallbox para {vehicle}",
+        "description": "Opcional. Con el contador de energía del wallbox, un nivel de carga estimado sigue subiendo mientras cargas hasta que la app comunique uno nuevo.",
+        "data": {
+          "meter": "Contador de energía"
+        },
+        "data_description": {
+          "meter": "Energía total del wallbox en kWh o Wh. Déjalo vacío si no hay ninguno."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Nivel de carga"
+      },
+      "soc_estimated": {
+        "name": "Nivel de carga (estimado)"
+      },
+      "range": {
+        "name": "Autonomía"
+      },
+      "range_urban": {
+        "name": "Autonomía en ciudad"
+      },
+      "range_rural": {
+        "name": "Autonomía en carretera"
+      },
+      "range_motorway": {
+        "name": "Autonomía en autopista"
+      },
+      "soc_source": {
+        "name": "Origen del nivel de carga",
+        "state": {
+          "obd": "Adaptador OBD",
+          "trip": "Calculado a partir de los trayectos",
+          "charging": "De la carga",
+          "assumed": "Supuesto"
+        }
+      },
+      "soc_at": {
+        "name": "Hora del nivel de carga"
+      },
+      "temperature": {
+        "name": "Temperatura exterior"
+      },
+      "week_distance": {
+        "name": "Distancia esta semana"
+      },
+      "week_consumption": {
+        "name": "Consumo esta semana"
+      },
+      "last_trip_distance": {
+        "name": "Último trayecto distancia"
+      },
+      "last_trip_energy": {
+        "name": "Último trayecto energía"
+      },
+      "last_trip_consumption": {
+        "name": "Último trayecto consumo"
+      },
+      "last_trip_end": {
+        "name": "Último trayecto fin"
+      },
+      "last_charging_energy": {
+        "name": "Última carga energía"
+      },
+      "last_charging_cost": {
+        "name": "Última carga coste"
+      },
+      "last_charging_end": {
+        "name": "Última carga fin"
+      },
+      "charging_efficiency_ac": {
+        "name": "Eficiencia de carga AC"
+      }
+    },
+    "binary_sensor": {
+      "recording": {
+        "name": "Grabando trayecto"
+      }
+    },
+    "event": {
+      "trip": {
+        "name": "Trayecto",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_ended": "Trayecto terminado"
+            }
+          }
+        }
+      },
+      "charging": {
+        "name": "Carga",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "charging_saved": "Carga guardada"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Comunicar carga",
+      "description": "Guarda en kWhere una carga en el wallbox. La app la une con una carga que haya registrado ella misma.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cuenta de kWhere",
+          "description": "La entrada de kWhere a la que comunicar."
+        },
+        "vehicle": {
+          "name": "Vehículo",
+          "description": "Opcional si la cuenta solo tiene un coche."
+        },
+        "start": {
+          "name": "Inicio",
+          "description": "Cuándo empezó la carga."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Cuándo terminó la carga."
+        },
+        "energy_kwh": {
+          "name": "Energía",
+          "description": "Energía según el contador del wallbox, en kWh."
+        },
+        "cost": {
+          "name": "Coste",
+          "description": "Opcional. Coste total de la carga."
+        },
+        "currency": {
+          "name": "Moneda",
+          "description": "Opcional. Tres letras, p. ej. EUR. Por defecto: la moneda configurada en la app."
+        },
+        "pv_kwh": {
+          "name": "Energía solar",
+          "description": "Opcional. Parte de la energía procedente de la fotovoltaica, en kWh."
+        },
+        "start_soc": {
+          "name": "Nivel de carga al inicio",
+          "description": "Opcional, en %."
+        },
+        "end_soc": {
+          "name": "Nivel de carga al final",
+          "description": "Opcional, en %."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "La clave de kWhere fue rechazada."
+    },
+    "missing_scope": {
+      "message": "La clave de kWhere no lo permite. Crea una clave para la integración en la app."
+    },
+    "premium_required": {
+      "message": "La integración de kWhere requiere kWhere Premium."
+    },
+    "cannot_connect": {
+      "message": "No se puede contactar con el servidor de kWhere: {error}"
+    },
+    "entry_not_found": {
+      "message": "No hay ninguna entrada de kWhere con este ID."
+    },
+    "entry_not_loaded": {
+      "message": "La entrada de kWhere no está cargada."
+    },
+    "vehicle_not_found": {
+      "message": "El vehículo no pertenece a esta entrada de kWhere."
+    },
+    "end_before_start": {
+      "message": "El fin debe ser posterior al inicio."
+    },
+    "rejected": {
+      "message": "kWhere rechazó la carga ({field}: {reason})."
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "kWhere Premium ha caducado",
+      "description": "La integración de kWhere requiere kWhere Premium. Renuévalo en la app; después la integración recupera los datos sola."
+    }
+  }
+}

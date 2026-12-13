@@ -1,0 +1,102 @@
+blueprint:
+  name: "kWhere: report wallbox charging"
+  description: >
+    Reports every charging session of your wallbox to kWhere: start, end and energy from the meter, optionally
+    with a price per kWh. Needs the kWhere integration. kWhere merges the session with one the app recorded itself.
+    A restart of Home Assistant during charging loses that one session.
+  domain: automation
+  source_url: https://github.com/kWhere/kwhere-homeassistant/blob/main/blueprints/automation/kwhere/report_wallbox_charging.yaml
+  input:
+    kwhere:
+      name: kWhere account
+      selector:
+        config_entry:
+          integration: kwhere
+    vehicle:
+      name: Vehicle (optional)
+      description: Needed if your kWhere account has more than one car.
+      default: ""
+      selector:
+        device:
+          integration: kwhere
+    charging:
+      name: Charging state
+      description: Entity of the wallbox that shows whether it is charging.
+      selector:
+        entity:
+          domain:
+            - binary_sensor
+            - sensor
+            - switch
+    charging_state:
+      name: State while charging
+      description: State of that entity while charging, e.g. "on" or "charging".
+      default: "on"
+      selector:
+        text:
+    meter:
+      name: Energy meter
+      description: Total energy of the wallbox in kWh or Wh.
+      selector:
+        entity:
+          domain: sensor
+          device_class: energy
+    price:
+      name: Price per kWh (optional)
+      description: 0 = no cost. The currency is the one set in the app.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 5
+          step: 0.001
+          mode: box
+
+mode: single
+max_exceeded: silent
+
+variables:
+  meter: !input meter
+  price: !input price
+  vehicle: !input vehicle
+  kwhere_entry: !input kwhere
+  factor: >
+    {{ 0.001 if state_attr(meter, 'unit_of_measurement') == 'Wh' else
+       1000 if state_attr(meter, 'unit_of_measurement') == 'MWh' else 1 }}
+
+triggers:
+  - trigger: state
+    entity_id: !input charging
+    to: !input charging_state
+
+conditions:
+  - condition: template
+    value_template: "{{ is_number(states(meter)) }}"
+
+actions:
+  - variables:
+      started: "{{ now().isoformat() }}"
+      meter_start: "{{ states(meter) | float }}"
+  - wait_for_trigger:
+      - trigger: state
+        entity_id: !input charging
+        from: !input charging_state
+        for:
+          minutes: 1
+    timeout:
+      hours: 48
+    continue_on_timeout: false
+  # Some meters report the final value a little later.
+  - delay:
+      minutes: 2
+  - variables:
+      ended: "{{ (now() - timedelta(minutes=3)).isoformat() }}"
+      energy: "{{ ((states(meter) | float(meter_start) - meter_start) * factor) | round(2) }}"
+  - condition: template
+    value_template: "{{ energy >= 0.1 }}"
+  - action: kwhere.report_charging
+    data: >
+      {% set data = {'config_entry_id': kwhere_entry, 'start': started, 'end': ended, 'energy_kwh': energy} %}
+      {% if vehicle %}{% set data = dict(data, vehicle=vehicle) %}{% endif %}
+      {% if price | float(0) > 0 %}{% set data = dict(data, cost=(energy * price | float) | round(2)) %}{% endif %}
+      {{ data }}

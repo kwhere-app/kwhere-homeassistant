@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "kWhere csatlakoztatása",
+        "description": "A kWhere appban nyisd meg a Profil → Home Assistant oldalt, és hozz létre kulcsot az integrációhoz. Útmutató: {help_url}",
+        "data": {
+          "api_key": "Kulcs"
+        },
+        "data_description": {
+          "api_key": "kwha_ előtaggal kezdődik. kWhere Premium szükséges hozzá."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Új kulcs megadása",
+        "description": "A kulcs már nem működik, valószínűleg mert az appban újat hoztál létre, vagy visszavontad. Hozz létre az appban kulcsot az integrációhoz, és illeszd be ide.",
+        "data": {
+          "api_key": "Kulcs"
+        },
+        "data_description": {
+          "api_key": "kwha_ előtaggal kezdődik. kWhere Premium szükséges hozzá."
+        }
+      },
+      "reconfigure": {
+        "title": "Kulcs módosítása",
+        "description": "Illessz be egy új kulcsot ugyanabból a kWhere-fiókból.",
+        "data": {
+          "api_key": "Kulcs"
+        },
+        "data_description": {
+          "api_key": "kwha_ előtaggal kezdődik. kWhere Premium szükséges hozzá."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A kulcs ismeretlen, vagy vissza lett vonva.",
+      "missing_scope": "Ezzel a kulccsal csak töltéseket lehet jelenteni. Hozz létre az appban kulcsot az integrációhoz.",
+      "premium_required": "Az integrációhoz kWhere Premium szükséges.",
+      "cannot_connect": "A kWhere-szerver nem érhető el.",
+      "unknown": "Váratlan hiba."
+    },
+    "abort": {
+      "already_configured": "Ez a kWhere-fiók már be van állítva.",
+      "reauth_successful": "A kulcs frissült.",
+      "reconfigure_successful": "A kulcs frissült.",
+      "wrong_account": "A kulcs egy másik kWhere-fiókhoz tartozik."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Járművek",
+        "description": "Csak azok az autók jelennek meg, amelyeket az app már megosztott.",
+        "data": {
+          "vehicles": "Ezek a járművek látszódjanak"
+        }
+      },
+      "meter": {
+        "title": "Wallbox-mérő ehhez: {vehicle}",
+        "description": "Nem kötelező. A wallbox energiamérőjével a becsült töltöttségi szint töltés közben tovább nő, amíg az app újat nem jelent.",
+        "data": {
+          "meter": "Energiamérő"
+        },
+        "data_description": {
+          "meter": "A wallbox teljes energiája kWh-ban vagy Wh-ban. Hagyd üresen, ha nincs."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Töltöttségi szint"
+      },
+      "soc_estimated": {
+        "name": "Töltöttségi szint (becsült)"
+      },
+      "range": {
+        "name": "Hatótáv"
+      },
+      "range_urban": {
+        "name": "Hatótáv városban"
+      },
+      "range_rural": {
+        "name": "Hatótáv országúton"
+      },
+      "range_motorway": {
+        "name": "Hatótáv autópályán"
+      },
+      "soc_source": {
+        "name": "Töltöttségi szint forrása",
+        "state": {
+          "obd": "OBD-adapter",
+          "trip": "Utakból számolva",
+          "charging": "Töltésből",
+          "assumed": "Feltételezett"
+        }
+      },
+      "soc_at": {
+        "name": "Töltöttségi szint időpontja"
+      },
+      "temperature": {
+        "name": "Külső hőmérséklet"
+      },
+      "week_distance": {
+        "name": "Távolság ezen a héten"
+      },
+      "week_consumption": {
+        "name": "Fogyasztás ezen a héten"
+      },
+      "last_trip_distance": {
+        "name": "Utolsó út távolsága"
+      },
+      "last_trip_energy": {
+        "name": "Utolsó út energiája"
+      },
+      "last_trip_consumption": {
+        "name": "Utolsó út fogyasztása"
+      },
+      "last_trip_end": {
+        "name": "Utolsó út vége"
+      },
+      "last_charging_energy": {
+        "name": "Utolsó töltés energiája"
+      },
+      "last_charging_cost": {
+        "name": "Utolsó töltés költsége"
+      },
+      "last_charging_end": {
+        "name": "Utolsó töltés vége"
+      },
+      "charging_efficiency_ac": {
+        "name": "AC töltési hatásfok"
+      }
+    },
+    "binary_sensor": {
+      "recording": {
+        "name": "Út rögzítése folyamatban"
+      }
+    },
+    "event": {
+      "trip": {
+        "name": "Út",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_ended": "Út véget ért"
+            }
+          }
+        }
+      },
+      "charging": {
+        "name": "Töltés",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "charging_saved": "Töltés mentve"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Töltés jelentése",
+      "description": "Elment egy wallboxos töltést a kWhere-be. Az app összevonja egy általa rögzített töltéssel.",
+      "fields": {
+        "config_entry_id": {
+          "name": "kWhere-fiók",
+          "description": "A kWhere-bejegyzés, amelybe a jelentés kerül."
+        },
+        "vehicle": {
+          "name": "Jármű",
+          "description": "Nem kötelező, ha a fiókban csak egy autó van."
+        },
+        "start": {
+          "name": "Kezdés",
+          "description": "Mikor kezdődött a töltés."
+        },
+        "end": {
+          "name": "Vége",
+          "description": "Mikor ért véget a töltés."
+        },
+        "energy_kwh": {
+          "name": "Energia",
+          "description": "Energia a wallbox mérője szerint, kWh-ban."
+        },
+        "cost": {
+          "name": "Költség",
+          "description": "Nem kötelező. A töltés teljes költsége."
+        },
+        "currency": {
+          "name": "Pénznem",
+          "description": "Nem kötelező. Három betű, pl. HUF. Alapértelmezés: az appban beállított pénznem."
+        },
+        "pv_kwh": {
+          "name": "Napenergia",
+          "description": "Nem kötelező. A napelemből származó energia része, kWh-ban."
+        },
+        "start_soc": {
+          "name": "Töltöttségi szint az elején",
+          "description": "Nem kötelező, %-ban."
+        },
+        "end_soc": {
+          "name": "Töltöttségi szint a végén",
+          "description": "Nem kötelező, %-ban."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "A kWhere-kulcsot elutasították."
+    },
+    "missing_scope": {
+      "message": "A kWhere-kulcs ezt nem engedi. Hozz létre az appban kulcsot az integrációhoz."
+    },
+    "premium_required": {
+      "message": "A kWhere-integrációhoz kWhere Premium szükséges."
+    },
+    "cannot_connect": {
+      "message": "A kWhere-szerver nem érhető el: {error}"
+    },
+    "entry_not_found": {
+      "message": "Nincs ilyen azonosítójú kWhere-bejegyzés."
+    },
+    "entry_not_loaded": {
+      "message": "A kWhere-bejegyzés nincs betöltve."
+    },
+    "vehicle_not_found": {
+      "message": "A jármű nem ehhez a kWhere-bejegyzéshez tartozik."
+    },
+    "end_before_start": {
+      "message": "A végének a kezdés után kell lennie."
+    },
+    "rejected": {
+      "message": "A kWhere elutasította a töltést ({field}: {reason})."
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "A kWhere Premium lejárt",
+      "description": "A kWhere-integrációhoz kWhere Premium szükséges. Hosszabbítsd meg az appban, utána az integráció magától újra lekéri az adatokat."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "kwhere",
+  "name": "kWhere",
+  "codeowners": [
+    "@baumstammlektion3"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/kWhere/kwhere-homeassistant",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/kWhere/kwhere-homeassistant/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

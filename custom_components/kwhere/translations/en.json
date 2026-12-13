@@ -1,0 +1,135 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect kWhere",
+        "description": "In the kWhere app, open Profile → Home Assistant and create a key for the integration. Instructions: {help_url}",
+        "data": { "api_key": "Key" },
+        "data_description": { "api_key": "Starts with kwha_. Needs kWhere Premium." }
+      },
+      "reauth_confirm": {
+        "title": "Enter a new key",
+        "description": "The key no longer works, probably because a new one was created in the app or it was revoked. Create a key for the integration in the app and paste it here.",
+        "data": { "api_key": "Key" },
+        "data_description": { "api_key": "Starts with kwha_. Needs kWhere Premium." }
+      },
+      "reconfigure": {
+        "title": "Change the key",
+        "description": "Paste a new key from the same kWhere account.",
+        "data": { "api_key": "Key" },
+        "data_description": { "api_key": "Starts with kwha_. Needs kWhere Premium." }
+      }
+    },
+    "error": {
+      "invalid_auth": "The key is unknown or was revoked.",
+      "missing_scope": "This key may only report charging sessions. Create a key for the integration in the app.",
+      "premium_required": "The integration needs kWhere Premium.",
+      "cannot_connect": "The kWhere server could not be reached.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This kWhere account is already set up.",
+      "reauth_successful": "The key was updated.",
+      "reconfigure_successful": "The key was updated.",
+      "wrong_account": "The key belongs to a different kWhere account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vehicles",
+        "description": "Only cars that the app has already shared are listed.",
+        "data": { "vehicles": "Show these vehicles" }
+      },
+      "meter": {
+        "title": "Wallbox meter for {vehicle}",
+        "description": "Optional. With the wallbox's energy meter, an estimated state of charge keeps counting while you charge until the app reports a new one.",
+        "data": { "meter": "Energy meter" },
+        "data_description": { "meter": "Total energy of the wallbox in kWh or Wh. Leave empty for none." }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": { "name": "State of charge" },
+      "soc_estimated": { "name": "State of charge (estimated)" },
+      "range": { "name": "Range" },
+      "range_urban": { "name": "Range urban" },
+      "range_rural": { "name": "Range rural" },
+      "range_motorway": { "name": "Range motorway" },
+      "soc_source": {
+        "name": "State of charge source",
+        "state": {
+          "obd": "OBD adapter",
+          "trip": "Calculated from trips",
+          "charging": "From charging session",
+          "assumed": "Assumed"
+        }
+      },
+      "soc_at": { "name": "State of charge time" },
+      "temperature": { "name": "Outside temperature" },
+      "week_distance": { "name": "Distance this week" },
+      "week_consumption": { "name": "Consumption this week" },
+      "last_trip_distance": { "name": "Last trip distance" },
+      "last_trip_energy": { "name": "Last trip energy" },
+      "last_trip_consumption": { "name": "Last trip consumption" },
+      "last_trip_end": { "name": "Last trip end" },
+      "last_charging_energy": { "name": "Last charging energy" },
+      "last_charging_cost": { "name": "Last charging cost" },
+      "last_charging_end": { "name": "Last charging end" },
+      "charging_efficiency_ac": { "name": "AC charging efficiency" }
+    },
+    "binary_sensor": {
+      "recording": { "name": "Recording trip" }
+    },
+    "event": {
+      "trip": {
+        "name": "Trip",
+        "state_attributes": {
+          "event_type": { "state": { "trip_ended": "Trip ended" } }
+        }
+      },
+      "charging": {
+        "name": "Charging session",
+        "state_attributes": {
+          "event_type": { "state": { "charging_saved": "Charging session saved" } }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Report charging session",
+      "description": "Stores a wallbox charging session in kWhere. The app merges it with a session it recorded itself.",
+      "fields": {
+        "config_entry_id": { "name": "kWhere account", "description": "The kWhere entry to report to." },
+        "vehicle": { "name": "Vehicle", "description": "Optional if the account has only one car." },
+        "start": { "name": "Start", "description": "When charging started." },
+        "end": { "name": "End", "description": "When charging ended." },
+        "energy_kwh": { "name": "Energy", "description": "Energy from the wallbox meter in kWh." },
+        "cost": { "name": "Cost", "description": "Optional. Total cost of the session." },
+        "currency": { "name": "Currency", "description": "Optional. Three letters, e.g. EUR. Default: the currency set in the app." },
+        "pv_kwh": { "name": "Solar energy", "description": "Optional. Part of the energy that came from solar, in kWh." },
+        "start_soc": { "name": "State of charge at start", "description": "Optional, in %." },
+        "end_soc": { "name": "State of charge at end", "description": "Optional, in %." }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": { "message": "The kWhere key was rejected." },
+    "missing_scope": { "message": "The kWhere key does not allow this. Create a key for the integration in the app." },
+    "premium_required": { "message": "The kWhere integration needs kWhere Premium." },
+    "cannot_connect": { "message": "The kWhere server could not be reached: {error}" },
+    "entry_not_found": { "message": "No kWhere entry with this ID." },
+    "entry_not_loaded": { "message": "The kWhere entry is not loaded." },
+    "vehicle_not_found": { "message": "The vehicle does not belong to this kWhere entry." },
+    "end_before_start": { "message": "The end must be after the start." },
+    "rejected": { "message": "kWhere rejected the charging session ({field}: {reason})." }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "kWhere Premium has ended",
+      "description": "The kWhere integration needs kWhere Premium. Renew it in the app; the integration picks the data up again on its own."
+    }
+  }
+}

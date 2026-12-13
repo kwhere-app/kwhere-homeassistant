@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "kWhere koppelen",
+        "description": "Open in de kWhere-app Profiel → Home Assistant en maak een sleutel voor de integratie. Uitleg: {help_url}",
+        "data": {
+          "api_key": "Sleutel"
+        },
+        "data_description": {
+          "api_key": "Begint met kwha_. Vereist kWhere Premium."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nieuwe sleutel invoeren",
+        "description": "De sleutel werkt niet meer, waarschijnlijk omdat er in de app een nieuwe is gemaakt of omdat hij is ingetrokken. Maak in de app een sleutel voor de integratie en plak hem hier.",
+        "data": {
+          "api_key": "Sleutel"
+        },
+        "data_description": {
+          "api_key": "Begint met kwha_. Vereist kWhere Premium."
+        }
+      },
+      "reconfigure": {
+        "title": "Sleutel wijzigen",
+        "description": "Plak een nieuwe sleutel van hetzelfde kWhere-account.",
+        "data": {
+          "api_key": "Sleutel"
+        },
+        "data_description": {
+          "api_key": "Begint met kwha_. Vereist kWhere Premium."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De sleutel is onbekend of ingetrokken.",
+      "missing_scope": "Met deze sleutel kun je alleen laadsessies melden. Maak in de app een sleutel voor de integratie.",
+      "premium_required": "De integratie vereist kWhere Premium.",
+      "cannot_connect": "De kWhere-server is niet bereikbaar.",
+      "unknown": "Onverwachte fout."
+    },
+    "abort": {
+      "already_configured": "Dit kWhere-account is al ingesteld.",
+      "reauth_successful": "De sleutel is bijgewerkt.",
+      "reconfigure_successful": "De sleutel is bijgewerkt.",
+      "wrong_account": "De sleutel hoort bij een ander kWhere-account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Voertuigen",
+        "description": "Alleen auto's die de app al heeft gedeeld, staan hier.",
+        "data": {
+          "vehicles": "Deze voertuigen tonen"
+        }
+      },
+      "meter": {
+        "title": "Laadpaalmeter voor {vehicle}",
+        "description": "Optioneel. Met de energiemeter van de laadpaal telt een geschatte laadstand tijdens het laden door tot de app een nieuwe meldt.",
+        "data": {
+          "meter": "Energiemeter"
+        },
+        "data_description": {
+          "meter": "Totale energie van de laadpaal in kWh of Wh. Leeg laten voor geen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Laadstand"
+      },
+      "soc_estimated": {
+        "name": "Laadstand (geschat)"
+      },
+      "range": {
+        "name": "Actieradius"
+      },
+      "range_urban": {
+        "name": "Actieradius stad"
+      },
+      "range_rural": {
+        "name": "Actieradius buitenweg"
+      },
+      "range_motorway": {
+        "name": "Actieradius snelweg"
+      },
+      "soc_source": {
+        "name": "Bron van de laadstand",
+        "state": {
+          "obd": "OBD-adapter",
+          "trip": "Berekend uit ritten",
+          "charging": "Uit laadsessie",
+          "assumed": "Aangenomen"
+        }
+      },
+      "soc_at": {
+        "name": "Tijdstip van de laadstand"
+      },
+      "temperature": {
+        "name": "Buitentemperatuur"
+      },
+      "week_distance": {
+        "name": "Afstand deze week"
+      },
+      "week_consumption": {
+        "name": "Verbruik deze week"
+      },
+      "last_trip_distance": {
+        "name": "Laatste rit afstand"
+      },
+      "last_trip_energy": {
+        "name": "Laatste rit energie"
+      },
+      "last_trip_consumption": {
+        "name": "Laatste rit verbruik"
+      },
+      "last_trip_end": {
+        "name": "Laatste rit einde"
+      },
+      "last_charging_energy": {
+        "name": "Laatste laadsessie energie"
+      },
+      "last_charging_cost": {
+        "name": "Laatste laadsessie kosten"
+      },
+      "last_charging_end": {
+        "name": "Laatste laadsessie einde"
+      },
+      "charging_efficiency_ac": {
+        "name": "Laadrendement AC"
+      }
+    },
+    "binary_sensor": {
+      "recording": {
+        "name": "Rit wordt opgenomen"
+      }
+    },
+    "event": {
+      "trip": {
+        "name": "Rit",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_ended": "Rit beëindigd"
+            }
+          }
+        }
+      },
+      "charging": {
+        "name": "Laadsessie",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "charging_saved": "Laadsessie opgeslagen"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Laadsessie melden",
+      "description": "Slaat een laadsessie aan de laadpaal op in kWhere. De app voegt die samen met een laadsessie die ze zelf heeft opgenomen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "kWhere-account",
+          "description": "De kWhere-vermelding waaraan gemeld wordt."
+        },
+        "vehicle": {
+          "name": "Voertuig",
+          "description": "Optioneel als het account maar één auto heeft."
+        },
+        "start": {
+          "name": "Begin",
+          "description": "Wanneer het laden begon."
+        },
+        "end": {
+          "name": "Einde",
+          "description": "Wanneer het laden eindigde."
+        },
+        "energy_kwh": {
+          "name": "Energie",
+          "description": "Energie volgens de laadpaalmeter in kWh."
+        },
+        "cost": {
+          "name": "Kosten",
+          "description": "Optioneel. Totale kosten van de laadsessie."
+        },
+        "currency": {
+          "name": "Valuta",
+          "description": "Optioneel. Drie letters, bijv. EUR. Standaard: de valuta die in de app is ingesteld."
+        },
+        "pv_kwh": {
+          "name": "Zonne-energie",
+          "description": "Optioneel. Deel van de energie uit zonnepanelen, in kWh."
+        },
+        "start_soc": {
+          "name": "Laadstand bij begin",
+          "description": "Optioneel, in %."
+        },
+        "end_soc": {
+          "name": "Laadstand bij einde",
+          "description": "Optioneel, in %."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "De kWhere-sleutel is geweigerd."
+    },
+    "missing_scope": {
+      "message": "De kWhere-sleutel staat dit niet toe. Maak in de app een sleutel voor de integratie."
+    },
+    "premium_required": {
+      "message": "De kWhere-integratie vereist kWhere Premium."
+    },
+    "cannot_connect": {
+      "message": "De kWhere-server is niet bereikbaar: {error}"
+    },
+    "entry_not_found": {
+      "message": "Geen kWhere-vermelding met deze ID."
+    },
+    "entry_not_loaded": {
+      "message": "De kWhere-vermelding is niet geladen."
+    },
+    "vehicle_not_found": {
+      "message": "Het voertuig hoort niet bij deze kWhere-vermelding."
+    },
+    "end_before_start": {
+      "message": "Het einde moet na het begin liggen."
+    },
+    "rejected": {
+      "message": "kWhere heeft de laadsessie geweigerd ({field}: {reason})."
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "kWhere Premium is verlopen",
+      "description": "De kWhere-integratie vereist kWhere Premium. Verleng het in de app; daarna haalt de integratie de gegevens vanzelf weer op."
+    }
+  }
+}

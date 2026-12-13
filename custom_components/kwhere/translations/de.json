@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "kWhere verbinden",
+        "description": "Öffne in der kWhere-App Profil → Home Assistant und erstelle einen Schlüssel für die Integration. Anleitung: {help_url}",
+        "data": {
+          "api_key": "Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Beginnt mit kwha_. Setzt kWhere Premium voraus."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuen Schlüssel eingeben",
+        "description": "Der Schlüssel funktioniert nicht mehr, wahrscheinlich wurde in der App ein neuer erstellt oder er wurde widerrufen. Erstelle in der App einen Schlüssel für die Integration und füge ihn hier ein.",
+        "data": {
+          "api_key": "Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Beginnt mit kwha_. Setzt kWhere Premium voraus."
+        }
+      },
+      "reconfigure": {
+        "title": "Schlüssel ändern",
+        "description": "Füge einen neuen Schlüssel desselben kWhere-Kontos ein.",
+        "data": {
+          "api_key": "Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Beginnt mit kwha_. Setzt kWhere Premium voraus."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der Schlüssel ist unbekannt oder wurde widerrufen.",
+      "missing_scope": "Mit diesem Schlüssel lassen sich nur Ladevorgänge melden. Erstelle in der App einen Schlüssel für die Integration.",
+      "premium_required": "Die Integration setzt kWhere Premium voraus.",
+      "cannot_connect": "Der kWhere-Server ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieses kWhere-Konto ist bereits eingerichtet.",
+      "reauth_successful": "Der Schlüssel wurde aktualisiert.",
+      "reconfigure_successful": "Der Schlüssel wurde aktualisiert.",
+      "wrong_account": "Der Schlüssel gehört zu einem anderen kWhere-Konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fahrzeuge",
+        "description": "Es erscheinen nur Autos, deren Stand die App schon geteilt hat.",
+        "data": {
+          "vehicles": "Diese Fahrzeuge anzeigen"
+        }
+      },
+      "meter": {
+        "title": "Wallbox-Zähler für {vehicle}",
+        "description": "Optional. Mit dem Energiezähler der Wallbox zählt ein geschätzter Ladestand beim Laden weiter, bis die App einen neuen meldet.",
+        "data": {
+          "meter": "Energiezähler"
+        },
+        "data_description": {
+          "meter": "Gesamtenergie der Wallbox in kWh oder Wh. Leer lassen für keinen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Ladestand"
+      },
+      "soc_estimated": {
+        "name": "Ladestand (geschätzt)"
+      },
+      "range": {
+        "name": "Reichweite"
+      },
+      "range_urban": {
+        "name": "Reichweite Stadt"
+      },
+      "range_rural": {
+        "name": "Reichweite Land"
+      },
+      "range_motorway": {
+        "name": "Reichweite Autobahn"
+      },
+      "soc_source": {
+        "name": "Quelle des Ladestands",
+        "state": {
+          "obd": "OBD-Adapter",
+          "trip": "Aus Fahrten berechnet",
+          "charging": "Aus Ladevorgang",
+          "assumed": "Angenommen"
+        }
+      },
+      "soc_at": {
+        "name": "Zeitpunkt des Ladestands"
+      },
+      "temperature": {
+        "name": "Außentemperatur"
+      },
+      "week_distance": {
+        "name": "Strecke diese Woche"
+      },
+      "week_consumption": {
+        "name": "Verbrauch diese Woche"
+      },
+      "last_trip_distance": {
+        "name": "Letzte Fahrt Strecke"
+      },
+      "last_trip_energy": {
+        "name": "Letzte Fahrt Energie"
+      },
+      "last_trip_consumption": {
+        "name": "Letzte Fahrt Verbrauch"
+      },
+      "last_trip_end": {
+        "name": "Letzte Fahrt Ende"
+      },
+      "last_charging_energy": {
+        "name": "Letzte Ladung Energie"
+      },
+      "last_charging_cost": {
+        "name": "Letzte Ladung Kosten"
+      },
+      "last_charging_end": {
+        "name": "Letzte Ladung Ende"
+      },
+      "charging_efficiency_ac": {
+        "name": "Ladewirkungsgrad AC"
+      }
+    },
+    "binary_sensor": {
+      "recording": {
+        "name": "Fahrt wird aufgezeichnet"
+      }
+    },
+    "event": {
+      "trip": {
+        "name": "Fahrt",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_ended": "Fahrt beendet"
+            }
+          }
+        }
+      },
+      "charging": {
+        "name": "Ladevorgang",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "charging_saved": "Ladevorgang gespeichert"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Ladevorgang melden",
+      "description": "Speichert einen Ladevorgang an der Wallbox in kWhere. Die App führt ihn mit einem selbst aufgezeichneten Ladevorgang zusammen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "kWhere-Konto",
+          "description": "Der kWhere-Eintrag, an den gemeldet wird."
+        },
+        "vehicle": {
+          "name": "Fahrzeug",
+          "description": "Optional, wenn das Konto nur ein Auto hat."
+        },
+        "start": {
+          "name": "Beginn",
+          "description": "Wann das Laden begonnen hat."
+        },
+        "end": {
+          "name": "Ende",
+          "description": "Wann das Laden geendet hat."
+        },
+        "energy_kwh": {
+          "name": "Energie",
+          "description": "Energie laut Wallbox-Zähler in kWh."
+        },
+        "cost": {
+          "name": "Kosten",
+          "description": "Optional. Gesamtkosten des Ladevorgangs."
+        },
+        "currency": {
+          "name": "Währung",
+          "description": "Optional. Drei Buchstaben, z. B. EUR. Standard: die in der App eingestellte Währung."
+        },
+        "pv_kwh": {
+          "name": "Solarstrom",
+          "description": "Optional. Anteil der Energie aus der PV-Anlage in kWh."
+        },
+        "start_soc": {
+          "name": "Ladestand am Beginn",
+          "description": "Optional, in %."
+        },
+        "end_soc": {
+          "name": "Ladestand am Ende",
+          "description": "Optional, in %."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Der kWhere-Schlüssel wurde abgelehnt."
+    },
+    "missing_scope": {
+      "message": "Der kWhere-Schlüssel erlaubt das nicht. Erstelle in der App einen Schlüssel für die Integration."
+    },
+    "premium_required": {
+      "message": "Die kWhere-Integration setzt kWhere Premium voraus."
+    },
+    "cannot_connect": {
+      "message": "Der kWhere-Server ist nicht erreichbar: {error}"
+    },
+    "entry_not_found": {
+      "message": "Kein kWhere-Eintrag mit dieser ID."
+    },
+    "entry_not_loaded": {
+      "message": "Der kWhere-Eintrag ist nicht geladen."
+    },
+    "vehicle_not_found": {
+      "message": "Das Fahrzeug gehört nicht zu diesem kWhere-Eintrag."
+    },
+    "end_before_start": {
+      "message": "Das Ende muss nach dem Beginn liegen."
+    },
+    "rejected": {
+      "message": "kWhere hat den Ladevorgang abgelehnt ({field}: {reason})."
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "kWhere Premium ist abgelaufen",
+      "description": "Die kWhere-Integration setzt kWhere Premium voraus. Verlängere es in der App, danach holt die Integration die Daten von selbst wieder ab."
+    }
+  }
+}

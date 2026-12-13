@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Koble til kWhere",
+        "description": "Åpne Profil → Home Assistant i kWhere-appen og lag en nøkkel for integrasjonen. Veiledning: {help_url}",
+        "data": {
+          "api_key": "Nøkkel"
+        },
+        "data_description": {
+          "api_key": "Begynner med kwha_. Krever kWhere Premium."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Skriv inn en ny nøkkel",
+        "description": "Nøkkelen virker ikke lenger, sannsynligvis fordi en ny ble laget i appen eller fordi den ble trukket tilbake. Lag en nøkkel for integrasjonen i appen og lim den inn her.",
+        "data": {
+          "api_key": "Nøkkel"
+        },
+        "data_description": {
+          "api_key": "Begynner med kwha_. Krever kWhere Premium."
+        }
+      },
+      "reconfigure": {
+        "title": "Endre nøkkel",
+        "description": "Lim inn en ny nøkkel fra den samme kWhere-kontoen.",
+        "data": {
+          "api_key": "Nøkkel"
+        },
+        "data_description": {
+          "api_key": "Begynner med kwha_. Krever kWhere Premium."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nøkkelen er ukjent eller trukket tilbake.",
+      "missing_scope": "Denne nøkkelen kan bare melde ladinger. Lag en nøkkel for integrasjonen i appen.",
+      "premium_required": "Integrasjonen krever kWhere Premium.",
+      "cannot_connect": "Får ikke kontakt med kWhere-serveren.",
+      "unknown": "Uventet feil."
+    },
+    "abort": {
+      "already_configured": "Denne kWhere-kontoen er allerede satt opp.",
+      "reauth_successful": "Nøkkelen er oppdatert.",
+      "reconfigure_successful": "Nøkkelen er oppdatert.",
+      "wrong_account": "Nøkkelen tilhører en annen kWhere-konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kjøretøy",
+        "description": "Bare biler som appen allerede har delt, vises.",
+        "data": {
+          "vehicles": "Vis disse kjøretøyene"
+        }
+      },
+      "meter": {
+        "title": "Laderboksmåler for {vehicle}",
+        "description": "Valgfritt. Med energimåleren til laderboksen fortsetter et beregnet ladenivå å telle under lading til appen melder et nytt.",
+        "data": {
+          "meter": "Energimåler"
+        },
+        "data_description": {
+          "meter": "Total energi fra laderboksen i kWh eller Wh. La stå tomt for ingen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Ladenivå"
+      },
+      "soc_estimated": {
+        "name": "Ladenivå (beregnet)"
+      },
+      "range": {
+        "name": "Rekkevidde"
+      },
+      "range_urban": {
+        "name": "Rekkevidde by"
+      },
+      "range_rural": {
+        "name": "Rekkevidde landevei"
+      },
+      "range_motorway": {
+        "name": "Rekkevidde motorvei"
+      },
+      "soc_source": {
+        "name": "Kilde for ladenivå",
+        "state": {
+          "obd": "OBD-adapter",
+          "trip": "Beregnet fra turer",
+          "charging": "Fra lading",
+          "assumed": "Antatt"
+        }
+      },
+      "soc_at": {
+        "name": "Tidspunkt for ladenivå"
+      },
+      "temperature": {
+        "name": "Utetemperatur"
+      },
+      "week_distance": {
+        "name": "Distanse denne uken"
+      },
+      "week_consumption": {
+        "name": "Forbruk denne uken"
+      },
+      "last_trip_distance": {
+        "name": "Siste tur distanse"
+      },
+      "last_trip_energy": {
+        "name": "Siste tur energi"
+      },
+      "last_trip_consumption": {
+        "name": "Siste tur forbruk"
+      },
+      "last_trip_end": {
+        "name": "Siste tur slutt"
+      },
+      "last_charging_energy": {
+        "name": "Siste lading energi"
+      },
+      "last_charging_cost": {
+        "name": "Siste lading kostnad"
+      },
+      "last_charging_end": {
+        "name": "Siste lading slutt"
+      },
+      "charging_efficiency_ac": {
+        "name": "Ladevirkningsgrad AC"
+      }
+    },
+    "binary_sensor": {
+      "recording": {
+        "name": "Tur tas opp"
+      }
+    },
+    "event": {
+      "trip": {
+        "name": "Tur",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_ended": "Tur avsluttet"
+            }
+          }
+        }
+      },
+      "charging": {
+        "name": "Lading",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "charging_saved": "Lading lagret"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Meld lading",
+      "description": "Lagrer en lading ved laderboksen i kWhere. Appen slår den sammen med en lading den har registrert selv.",
+      "fields": {
+        "config_entry_id": {
+          "name": "kWhere-konto",
+          "description": "kWhere-oppføringen det skal meldes til."
+        },
+        "vehicle": {
+          "name": "Kjøretøy",
+          "description": "Valgfritt hvis kontoen bare har én bil."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Når ladingen startet."
+        },
+        "end": {
+          "name": "Slutt",
+          "description": "Når ladingen sluttet."
+        },
+        "energy_kwh": {
+          "name": "Energi",
+          "description": "Energi fra laderboksmåleren i kWh."
+        },
+        "cost": {
+          "name": "Kostnad",
+          "description": "Valgfritt. Total kostnad for ladingen."
+        },
+        "currency": {
+          "name": "Valuta",
+          "description": "Valgfritt. Tre bokstaver, f.eks. NOK. Standard: valutaen som er satt i appen."
+        },
+        "pv_kwh": {
+          "name": "Solenergi",
+          "description": "Valgfritt. Andel av energien fra solceller, i kWh."
+        },
+        "start_soc": {
+          "name": "Ladenivå ved start",
+          "description": "Valgfritt, i %."
+        },
+        "end_soc": {
+          "name": "Ladenivå ved slutt",
+          "description": "Valgfritt, i %."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "kWhere-nøkkelen ble avvist."
+    },
+    "missing_scope": {
+      "message": "kWhere-nøkkelen tillater ikke dette. Lag en nøkkel for integrasjonen i appen."
+    },
+    "premium_required": {
+      "message": "kWhere-integrasjonen krever kWhere Premium."
+    },
+    "cannot_connect": {
+      "message": "Får ikke kontakt med kWhere-serveren: {error}"
+    },
+    "entry_not_found": {
+      "message": "Ingen kWhere-oppføring med denne ID-en."
+    },
+    "entry_not_loaded": {
+      "message": "kWhere-oppføringen er ikke lastet."
+    },
+    "vehicle_not_found": {
+      "message": "Kjøretøyet hører ikke til denne kWhere-oppføringen."
+    },
+    "end_before_start": {
+      "message": "Slutten må være etter starten."
+    },
+    "rejected": {
+      "message": "kWhere avviste ladingen ({field}: {reason})."
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "kWhere Premium er utløpt",
+      "description": "kWhere-integrasjonen krever kWhere Premium. Forny det i appen, så henter integrasjonen dataene igjen av seg selv."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+blueprint:
+  name: "kWhere: charge to a target state of charge"
+  description: >
+    Switches the wallbox off as soon as the car reaches the target state of charge. Choose the kWhere sensor
+    "State of charge (estimated)", which keeps counting with the wallbox meter while charging (set the meter in the
+    options of the kWhere integration).
+  domain: automation
+  source_url: https://github.com/kWhere/kwhere-homeassistant/blob/main/blueprints/automation/kwhere/charge_to_target.yaml
+  input:
+    soc_sensor:
+      name: State of charge
+      selector:
+        entity:
+          integration: kwhere
+          domain: sensor
+          device_class: battery
+    target:
+      name: Target state of charge
+      default: 80
+      selector:
+        number:
+          min: 20
+          max: 100
+          step: 5
+          unit_of_measurement: "%"
+    charger:
+      name: Wallbox switch
+      description: Switch that turns charging on and off.
+      selector:
+        entity:
+          domain: switch
+
+mode: single
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input soc_sensor
+    above: !input target
+  - trigger: state
+    entity_id: !input charger
+    to: "on"
+
+conditions:
+  - condition: state
+    entity_id: !input charger
+    state: "on"
+  - condition: numeric_state
+    entity_id: !input soc_sensor
+    above: !input target
+
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id: !input charger

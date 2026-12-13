@@ -1,0 +1,69 @@
+report_charging:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: kwhere
+    vehicle:
+      required: false
+      selector:
+        device:
+          integration: kwhere
+    start:
+      required: true
+      selector:
+        datetime:
+    end:
+      required: true
+      selector:
+        datetime:
+    energy_kwh:
+      required: true
+      example: 23.4
+      selector:
+        number:
+          min: 0.01
+          max: 300
+          step: 0.01
+          unit_of_measurement: kWh
+          mode: box
+    cost:
+      required: false
+      example: 6.55
+      selector:
+        number:
+          min: 0
+          max: 10000
+          step: 0.01
+          mode: box
+    currency:
+      required: false
+      example: EUR
+      selector:
+        text:
+    pv_kwh:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 300
+          step: 0.01
+          unit_of_measurement: kWh
+          mode: box
+    start_soc:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: box
+    end_soc:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: box

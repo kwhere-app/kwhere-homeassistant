@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "sensor": {
+      "range": { "default": "mdi:map-marker-distance" },
+      "range_urban": { "default": "mdi:city" },
+      "range_rural": { "default": "mdi:pine-tree" },
+      "range_motorway": { "default": "mdi:highway" },
+      "soc_source": { "default": "mdi:information-outline" },
+      "soc_at": { "default": "mdi:clock-check-outline" },
+      "week_distance": { "default": "mdi:calendar-week" },
+      "week_consumption": { "default": "mdi:lightning-bolt-outline" },
+      "last_trip_distance": { "default": "mdi:map-marker-path" },
+      "last_trip_energy": { "default": "mdi:lightning-bolt" },
+      "last_trip_consumption": { "default": "mdi:gauge" },
+      "last_trip_end": { "default": "mdi:flag-checkered" },
+      "last_charging_energy": { "default": "mdi:ev-station" },
+      "last_charging_cost": { "default": "mdi:cash" },
+      "last_charging_end": { "default": "mdi:power-plug-outline" },
+      "charging_efficiency_ac": { "default": "mdi:transmission-tower" },
+      "soc_estimated": { "default": "mdi:battery-sync-outline" }
+    },
+    "binary_sensor": {
+      "recording": { "default": "mdi:record-circle-outline", "state": { "on": "mdi:record-rec" } }
+    },
+    "event": {
+      "trip": { "default": "mdi:car-electric" },
+      "charging": { "default": "mdi:ev-plug-type2" }
+    }
+  },
+  "services": {
+    "report_charging": { "service": "mdi:ev-station" }
+  }
+}

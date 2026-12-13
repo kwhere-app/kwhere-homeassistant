@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Anslut kWhere",
+        "description": "Öppna Profil → Home Assistant i kWhere-appen och skapa en nyckel för integrationen. Instruktioner: {help_url}",
+        "data": {
+          "api_key": "Nyckel"
+        },
+        "data_description": {
+          "api_key": "Börjar med kwha_. Kräver kWhere Premium."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ange en ny nyckel",
+        "description": "Nyckeln fungerar inte längre, troligen för att en ny skapades i appen eller för att den återkallades. Skapa en nyckel för integrationen i appen och klistra in den här.",
+        "data": {
+          "api_key": "Nyckel"
+        },
+        "data_description": {
+          "api_key": "Börjar med kwha_. Kräver kWhere Premium."
+        }
+      },
+      "reconfigure": {
+        "title": "Byt nyckel",
+        "description": "Klistra in en ny nyckel från samma kWhere-konto.",
+        "data": {
+          "api_key": "Nyckel"
+        },
+        "data_description": {
+          "api_key": "Börjar med kwha_. Kräver kWhere Premium."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nyckeln är okänd eller har återkallats.",
+      "missing_scope": "Den här nyckeln får bara rapportera laddningar. Skapa en nyckel för integrationen i appen.",
+      "premium_required": "Integrationen kräver kWhere Premium.",
+      "cannot_connect": "kWhere-servern kan inte nås.",
+      "unknown": "Oväntat fel."
+    },
+    "abort": {
+      "already_configured": "Det här kWhere-kontot är redan konfigurerat.",
+      "reauth_successful": "Nyckeln har uppdaterats.",
+      "reconfigure_successful": "Nyckeln har uppdaterats.",
+      "wrong_account": "Nyckeln tillhör ett annat kWhere-konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fordon",
+        "description": "Bara bilar som appen redan har delat visas.",
+        "data": {
+          "vehicles": "Visa dessa fordon"
+        }
+      },
+      "meter": {
+        "title": "Laddboxmätare för {vehicle}",
+        "description": "Valfritt. Med laddboxens energimätare fortsätter en uppskattad laddnivå att räkna under laddningen tills appen rapporterar en ny.",
+        "data": {
+          "meter": "Energimätare"
+        },
+        "data_description": {
+          "meter": "Laddboxens totala energi i kWh eller Wh. Lämna tomt för ingen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Laddnivå"
+      },
+      "soc_estimated": {
+        "name": "Laddnivå (uppskattad)"
+      },
+      "range": {
+        "name": "Räckvidd"
+      },
+      "range_urban": {
+        "name": "Räckvidd stad"
+      },
+      "range_rural": {
+        "name": "Räckvidd landsväg"
+      },
+      "range_motorway": {
+        "name": "Räckvidd motorväg"
+      },
+      "soc_source": {
+        "name": "Källa för laddnivån",
+        "state": {
+          "obd": "OBD-adapter",
+          "trip": "Beräknad från resor",
+          "charging": "Från laddning",
+          "assumed": "Antagen"
+        }
+      },
+      "soc_at": {
+        "name": "Tidpunkt för laddnivån"
+      },
+      "temperature": {
+        "name": "Utomhustemperatur"
+      },
+      "week_distance": {
+        "name": "Sträcka denna vecka"
+      },
+      "week_consumption": {
+        "name": "Förbrukning denna vecka"
+      },
+      "last_trip_distance": {
+        "name": "Senaste resa sträcka"
+      },
+      "last_trip_energy": {
+        "name": "Senaste resa energi"
+      },
+      "last_trip_consumption": {
+        "name": "Senaste resa förbrukning"
+      },
+      "last_trip_end": {
+        "name": "Senaste resa slut"
+      },
+      "last_charging_energy": {
+        "name": "Senaste laddning energi"
+      },
+      "last_charging_cost": {
+        "name": "Senaste laddning kostnad"
+      },
+      "last_charging_end": {
+        "name": "Senaste laddning slut"
+      },
+      "charging_efficiency_ac": {
+        "name": "Laddverkningsgrad AC"
+      }
+    },
+    "binary_sensor": {
+      "recording": {
+        "name": "Resa spelas in"
+      }
+    },
+    "event": {
+      "trip": {
+        "name": "Resa",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_ended": "Resa avslutad"
+            }
+          }
+        }
+      },
+      "charging": {
+        "name": "Laddning",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "charging_saved": "Laddning sparad"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "report_charging": {
+      "name": "Rapportera laddning",
+      "description": "Sparar en laddning vid laddboxen i kWhere. Appen slår ihop den med en laddning som den själv har registrerat.",
+      "fields": {
+        "config_entry_id": {
+          "name": "kWhere-konto",
+          "description": "kWhere-posten som ska ta emot rapporten."
+        },
+        "vehicle": {
+          "name": "Fordon",
+          "description": "Valfritt om kontot bara har en bil."
+        },
+        "start": {
+          "name": "Start",
+          "description": "När laddningen började."
+        },
+        "end": {
+          "name": "Slut",
+          "description": "När laddningen slutade."
+        },
+        "energy_kwh": {
+          "name": "Energi",
+          "description": "Energi enligt laddboxmätaren i kWh."
+        },
+        "cost": {
+          "name": "Kostnad",
+          "description": "Valfritt. Laddningens totala kostnad."
+        },
+        "currency": {
+          "name": "Valuta",
+          "description": "Valfritt. Tre bokstäver, t.ex. SEK. Standard: valutan som är inställd i appen."
+        },
+        "pv_kwh": {
+          "name": "Solenergi",
+          "description": "Valfritt. Andel av energin från solceller, i kWh."
+        },
+        "start_soc": {
+          "name": "Laddnivå vid start",
+          "description": "Valfritt, i %."
+        },
+        "end_soc": {
+          "name": "Laddnivå vid slut",
+          "description": "Valfritt, i %."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "kWhere-nyckeln avvisades."
+    },
+    "missing_scope": {
+      "message": "kWhere-nyckeln tillåter inte detta. Skapa en nyckel för integrationen i appen."
+    },
+    "premium_required": {
+      "message": "kWhere-integrationen kräver kWhere Premium."
+    },
+    "cannot_connect": {
+      "message": "kWhere-servern kan inte nås: {error}"
+    },
+    "entry_not_found": {
+      "message": "Ingen kWhere-post med detta ID."
+    },
+    "entry_not_loaded": {
+      "message": "kWhere-posten är inte inläst."
+    },
+    "vehicle_not_found": {
+      "message": "Fordonet hör inte till den här kWhere-posten."
+    },
+    "end_before_start": {
+      "message": "Slutet måste ligga efter starten."
+    },
+    "rejected": {
+      "message": "kWhere avvisade laddningen ({field}: {reason})."
+    }
+  },
+  "issues": {
+    "premium_required": {
+      "title": "kWhere Premium har gått ut",
+      "description": "kWhere-integrationen kräver kWhere Premium. Förnya det i appen, sedan hämtar integrationen data igen av sig själv."
+    }
+  }
+}

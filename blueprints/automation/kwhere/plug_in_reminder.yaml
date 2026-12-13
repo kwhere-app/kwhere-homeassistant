@@ -1,0 +1,74 @@
+blueprint:
+  name: "kWhere: reminder to plug in"
+  description: >
+    Sends a notification after a trip if the state of charge is below a threshold. Optionally only when the trip
+    ended at a saved place in kWhere (e.g. "Home"). Needs the kWhere integration.
+  domain: automation
+  source_url: https://github.com/kWhere/kwhere-homeassistant/blob/main/blueprints/automation/kwhere/plug_in_reminder.yaml
+  input:
+    trip_event:
+      name: Trip event
+      description: The "Trip" entity of the car.
+      selector:
+        entity:
+          integration: kwhere
+          domain: event
+    soc_sensor:
+      name: State of charge
+      selector:
+        entity:
+          integration: kwhere
+          domain: sensor
+          device_class: battery
+    threshold:
+      name: Remind below
+      default: 40
+      selector:
+        number:
+          min: 10
+          max: 90
+          step: 5
+          unit_of_measurement: "%"
+    place:
+      name: Only at this place (optional)
+      description: Name of the saved place in kWhere where the trip must end. Empty = everywhere.
+      default: ""
+      selector:
+        text:
+    notify_device:
+      name: Phone
+      description: Device with the Home Assistant app that gets the notification.
+      selector:
+        device:
+          integration: mobile_app
+
+mode: single
+
+variables:
+  threshold: !input threshold
+  place: !input place
+  soc_sensor: !input soc_sensor
+
+triggers:
+  - trigger: state
+    entity_id: !input trip_event
+    not_from: unavailable
+    not_to:
+      - unavailable
+      - unknown
+
+conditions:
+  - condition: template
+    value_template: >
+      {% set soc = states(soc_sensor) %}
+      {% set end = trigger.to_state.attributes.get('end_location') or '' %}
+      {{ trigger.to_state.attributes.get('event_type') == 'trip_ended'
+         and is_number(soc) and soc | float < threshold | float
+         and (place | trim == '' or end | lower == place | trim | lower) }}
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "kWhere"
+    message: "{{ states(soc_sensor) | float | round(0) | int }} %"
