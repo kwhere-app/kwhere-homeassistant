@@ -112,7 +112,7 @@ async def test_charge_to_target(hass, setup, mock_api) -> None:
     assert calls[0].data["entity_id"] == ["switch.wallbox"]
 
 
-async def test_plug_in_reminder(hass, setup, mock_api) -> None:
+async def test_plug_in_reminder(hass, setup, mock_api, freezer) -> None:
     """The phone notification is a mobile_app device action; it is replaced by a mock here."""
     phone = dr.async_get(hass).async_get_or_create(
         config_entry_id=setup.entry_id, identifiers={("mobile_app", "phone")}, name="Phone"
@@ -138,6 +138,8 @@ async def test_plug_in_reminder(hass, setup, mock_api) -> None:
         )
 
         async def trip(trip_id: str, place: str) -> None:
+            # Event states are timestamps in milliseconds: two events in the same millisecond are one state.
+            freezer.tick(timedelta(seconds=1))
             fresh = payload()
             fresh["vehicles"][0]["last_trip"] = {"id": trip_id, "end_location": place}
             mock_api.vehicles.return_value = fresh
