@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Ligar o kWhere",
-        "description": "Na app kWhere, abra Perfil → Home Assistant e crie uma chave para a integração. Instruções: {help_url}",
+        "description": "Na app kWhere, abre Menu → Definições → Home Assistant e cria uma chave para a integração. Instruções: {help_url}",
         "data": {
           "api_key": "Chave"
         },
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Introduzir uma nova chave",
-        "description": "A chave deixou de funcionar, provavelmente porque foi criada uma nova na app ou porque foi revogada. Crie uma chave para a integração na app e cole-a aqui.",
+        "description": "A chave deixou de funcionar, provavelmente porque foi criada uma nova na app ou porque foi revogada. Cria uma chave para a integração na app e cola-a aqui.",
         "data": {
           "api_key": "Chave"
         },
@@ -23,7 +23,7 @@
       },
       "reconfigure": {
         "title": "Alterar a chave",
-        "description": "Cole uma nova chave da mesma conta kWhere.",
+        "description": "Cola uma nova chave da mesma conta kWhere.",
         "data": {
           "api_key": "Chave"
         },
@@ -34,7 +34,7 @@
     },
     "error": {
       "invalid_auth": "A chave é desconhecida ou foi revogada.",
-      "missing_scope": "Esta chave só permite comunicar carregamentos. Crie uma chave para a integração na app.",
+      "missing_scope": "Esta chave só permite comunicar carregamentos. Cria uma chave para a integração na app.",
       "premium_required": "A integração requer kWhere Premium.",
       "cannot_connect": "Não foi possível contactar o servidor kWhere.",
       "unknown": "Erro inesperado."
@@ -62,7 +62,7 @@
           "meter": "Contador de energia"
         },
         "data_description": {
-          "meter": "Energia total da wallbox em kWh ou Wh. Deixe vazio se não houver."
+          "meter": "Energia total da wallbox em kWh ou Wh. Deixa vazio se não houver."
         }
       }
     }
@@ -214,7 +214,7 @@
       "message": "A chave kWhere foi recusada."
     },
     "missing_scope": {
-      "message": "A chave kWhere não permite isto. Crie uma chave para a integração na app."
+      "message": "A chave kWhere não permite isto. Cria uma chave para a integração na app."
     },
     "premium_required": {
       "message": "A integração kWhere requer kWhere Premium."
@@ -241,7 +241,7 @@
   "issues": {
     "premium_required": {
       "title": "O kWhere Premium expirou",
-      "description": "A integração kWhere requer kWhere Premium. Renove-o na app; depois, a integração volta a obter os dados sozinha."
+      "description": "A integração kWhere requer kWhere Premium. Renova-o na app; depois, a integração volta a obter os dados sozinha."
     }
   }
 }

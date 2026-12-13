@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "kWhere koppelen",
-        "description": "Open in de kWhere-app Profiel → Home Assistant en maak een sleutel voor de integratie. Uitleg: {help_url}",
+        "description": "Open in de kWhere-app Menu → Instellingen → Home Assistant en maak een sleutel voor de integratie. Uitleg: {help_url}",
         "data": {
           "api_key": "Sleutel"
         },

@@ -5,7 +5,7 @@ blueprint:
     with a price per kWh. Needs the kWhere integration. kWhere merges the session with one the app recorded itself.
     A restart of Home Assistant during charging loses that one session.
   domain: automation
-  source_url: https://github.com/kWhere/kwhere-homeassistant/blob/main/blueprints/automation/kwhere/report_wallbox_charging.yaml
+  source_url: https://www.kwhere.app/downloads/home-assistant/kwhere-integration-report-charging.yaml
   input:
     kwhere:
       name: kWhere account

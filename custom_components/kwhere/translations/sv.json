@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Anslut kWhere",
-        "description": "Öppna Profil → Home Assistant i kWhere-appen och skapa en nyckel för integrationen. Instruktioner: {help_url}",
+        "description": "Öppna Meny → Inställningar → Home Assistant i kWhere-appen och skapa en nyckel för integrationen. Instruktioner: {help_url}",
         "data": {
           "api_key": "Nyckel"
         },

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Koble til kWhere",
-        "description": "Åpne Profil → Home Assistant i kWhere-appen og lag en nøkkel for integrasjonen. Veiledning: {help_url}",
+        "description": "Åpne Meny → Innstillinger → Home Assistant i kWhere-appen og lag en nøkkel for integrasjonen. Veiledning: {help_url}",
         "data": {
           "api_key": "Nøkkel"
         },

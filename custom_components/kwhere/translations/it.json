@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Collega kWhere",
-        "description": "Nell'app kWhere apri Profilo → Home Assistant e crea una chiave per l'integrazione. Istruzioni: {help_url}",
+        "description": "Nell'app kWhere apri Menu → Impostazioni → Home Assistant e crea una chiave per l'integrazione. Istruzioni: {help_url}",
         "data": {
           "api_key": "Chiave"
         },

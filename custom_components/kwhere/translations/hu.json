@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "kWhere csatlakoztatása",
-        "description": "A kWhere appban nyisd meg a Profil → Home Assistant oldalt, és hozz létre kulcsot az integrációhoz. Útmutató: {help_url}",
+        "description": "A kWhere appban nyisd meg a Menü → Beállítások → Home Assistant oldalt, és hozz létre kulcsot az integrációhoz. Útmutató: {help_url}",
         "data": {
           "api_key": "Kulcs"
         },

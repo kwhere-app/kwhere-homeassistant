@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Połącz kWhere",
-        "description": "W aplikacji kWhere otwórz Profil → Home Assistant i utwórz klucz dla integracji. Instrukcja: {help_url}",
+        "description": "W aplikacji kWhere otwórz Menu → Ustawienia → Home Assistant i utwórz klucz dla integracji. Instrukcja: {help_url}",
         "data": {
           "api_key": "Klucz"
         },

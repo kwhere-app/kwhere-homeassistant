@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connecter kWhere",
-        "description": "Dans l'app kWhere, ouvrez Profil → Home Assistant et créez une clé pour l'intégration. Instructions : {help_url}",
+        "description": "Dans l'app kWhere, ouvre Menu → Réglages → Home Assistant et crée une clé pour l'intégration. Instructions : {help_url}",
         "data": {
           "api_key": "Clé"
         },
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Saisir une nouvelle clé",
-        "description": "La clé ne fonctionne plus, sans doute parce qu'une nouvelle a été créée dans l'app ou qu'elle a été révoquée. Créez une clé pour l'intégration dans l'app et collez-la ici.",
+        "description": "La clé ne fonctionne plus, sans doute parce qu'une nouvelle a été créée dans l'app ou qu'elle a été révoquée. Crée une clé pour l'intégration dans l'app et colle-la ici.",
         "data": {
           "api_key": "Clé"
         },
@@ -23,7 +23,7 @@
       },
       "reconfigure": {
         "title": "Changer la clé",
-        "description": "Collez une nouvelle clé du même compte kWhere.",
+        "description": "Colle une nouvelle clé du même compte kWhere.",
         "data": {
           "api_key": "Clé"
         },
@@ -34,7 +34,7 @@
     },
     "error": {
       "invalid_auth": "La clé est inconnue ou a été révoquée.",
-      "missing_scope": "Cette clé permet uniquement de signaler des recharges. Créez une clé pour l'intégration dans l'app.",
+      "missing_scope": "Cette clé permet uniquement de signaler des recharges. Crée une clé pour l'intégration dans l'app.",
       "premium_required": "L'intégration nécessite kWhere Premium.",
       "cannot_connect": "Le serveur kWhere est injoignable.",
       "unknown": "Erreur inattendue."
@@ -214,7 +214,7 @@
       "message": "La clé kWhere a été refusée."
     },
     "missing_scope": {
-      "message": "La clé kWhere ne le permet pas. Créez une clé pour l'intégration dans l'app."
+      "message": "La clé kWhere ne le permet pas. Crée une clé pour l'intégration dans l'app."
     },
     "premium_required": {
       "message": "L'intégration kWhere nécessite kWhere Premium."
@@ -241,7 +241,7 @@
   "issues": {
     "premium_required": {
       "title": "kWhere Premium a expiré",
-      "description": "L'intégration kWhere nécessite kWhere Premium. Renouvelez-le dans l'app ; l'intégration récupère ensuite les données d'elle-même."
+      "description": "L'intégration kWhere nécessite kWhere Premium. Renouvelle-le dans l'app ; l'intégration récupère ensuite les données d'elle-même."
     }
   }
 }

@@ -9,7 +9,7 @@ Needs **kWhere Premium**.
 ## Installation
 
 1. In HACS, search for **kWhere** and download it. Restart Home Assistant.
-2. In the kWhere app, open **Profile → Home Assistant** and create a key for the integration.
+2. In the kWhere app, open **Menu → Settings → Home Assistant** and create a key for the integration.
 3. In Home Assistant, go to **Settings → Devices & services → Add integration → kWhere** and paste the key.
 
 Every car appears as a device. A car shows up once the app has shared its state, for example after the next trip or when you open the app.
@@ -72,7 +72,7 @@ Ladestand, Reichweite, Fahrten und Ladevorgänge deines E-Autos aus der App [kWh
 ### Einrichtung
 
 1. In HACS nach **kWhere** suchen und herunterladen, Home Assistant neu starten.
-2. In der kWhere-App **Profil → Home Assistant** öffnen und einen Schlüssel für die Integration erstellen.
+2. In der kWhere-App **Menü → Einstellungen → Home Assistant** öffnen und einen Schlüssel für die Integration erstellen.
 3. In Home Assistant **Einstellungen → Geräte & Dienste → Integration hinzufügen → kWhere** und den Schlüssel einfügen.
 
 Jedes Auto erscheint als Gerät, sobald die App seinen Stand geteilt hat (etwa nach der nächsten Fahrt oder beim Öffnen der App).

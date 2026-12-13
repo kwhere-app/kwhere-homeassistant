@@ -4,7 +4,7 @@ blueprint:
     Sends a notification after a trip if the state of charge is below a threshold. Optionally only when the trip
     ended at a saved place in kWhere (e.g. "Home"). Needs the kWhere integration.
   domain: automation
-  source_url: https://github.com/kWhere/kwhere-homeassistant/blob/main/blueprints/automation/kwhere/plug_in_reminder.yaml
+  source_url: https://www.kwhere.app/downloads/home-assistant/kwhere-integration-plug-in-reminder.yaml
   input:
     trip_event:
       name: Trip event

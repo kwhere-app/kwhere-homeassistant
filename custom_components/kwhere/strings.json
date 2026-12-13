@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect kWhere",
-        "description": "In the kWhere app, open Profile → Home Assistant and create a key for the integration. Instructions: {help_url}",
+        "description": "In the kWhere app, open Menu → Settings → Home Assistant and create a key for the integration. Instructions: {help_url}",
         "data": { "api_key": "Key" },
         "data_description": { "api_key": "Starts with kwha_. Needs kWhere Premium." }
       },
