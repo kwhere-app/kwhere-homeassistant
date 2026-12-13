@@ -56,13 +56,13 @@
         }
       },
       "meter": {
-        "title": "Wallbox-mérő ehhez: {vehicle}",
-        "description": "Nem kötelező. A wallbox energiamérőjével a becsült töltöttségi szint töltés közben tovább nő, amíg az app újat nem jelent.",
+        "title": "Fali töltő mérője ehhez: {vehicle}",
+        "description": "Nem kötelező. A fali töltő energiamérőjével a becsült töltöttségi szint töltés közben tovább nő, amíg az app újat nem jelent.",
         "data": {
           "meter": "Energiamérő"
         },
         "data_description": {
-          "meter": "A wallbox teljes energiája kWh-ban vagy Wh-ban. Hagyd üresen, ha nincs."
+          "meter": "A fali töltő teljes energiája kWh-ban vagy Wh-ban. Hagyd üresen, ha nincs."
         }
       }
     }
@@ -164,7 +164,7 @@
   "services": {
     "report_charging": {
       "name": "Töltés jelentése",
-      "description": "Elment egy wallboxos töltést a kWhere-be. Az app összevonja egy általa rögzített töltéssel.",
+      "description": "Elment egy fali töltőn végzett töltést a kWhere-be. Az app összevonja egy általa rögzített töltéssel.",
       "fields": {
         "config_entry_id": {
           "name": "kWhere-fiók",
@@ -184,7 +184,7 @@
         },
         "energy_kwh": {
           "name": "Energia",
-          "description": "Energia a wallbox mérője szerint, kWh-ban."
+          "description": "Energia a fali töltő mérője szerint, kWh-ban."
         },
         "cost": {
           "name": "Költség",

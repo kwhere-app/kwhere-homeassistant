@@ -57,7 +57,7 @@
       },
       "meter": {
         "title": "Contatore della wallbox per {vehicle}",
-        "description": "Facoltativo. Con il contatore di energia della wallbox, uno stato di carica stimato continua a salire durante la ricarica finché l'app non ne segnala uno nuovo.",
+        "description": "Facoltativo. Con il contatore di energia della wallbox, un livello di carica stimato continua a salire durante la ricarica finché l'app non ne segnala uno nuovo.",
         "data": {
           "meter": "Contatore di energia"
         },
@@ -70,10 +70,10 @@
   "entity": {
     "sensor": {
       "soc": {
-        "name": "Stato di carica"
+        "name": "Livello di carica"
       },
       "soc_estimated": {
-        "name": "Stato di carica (stimato)"
+        "name": "Livello di carica (stimato)"
       },
       "range": {
         "name": "Autonomia"
@@ -88,7 +88,7 @@
         "name": "Autonomia in autostrada"
       },
       "soc_source": {
-        "name": "Origine dello stato di carica",
+        "name": "Origine del livello di carica",
         "state": {
           "obd": "Adattatore OBD",
           "trip": "Calcolato dai viaggi",
@@ -97,7 +97,7 @@
         }
       },
       "soc_at": {
-        "name": "Ora dello stato di carica"
+        "name": "Ora del livello di carica"
       },
       "temperature": {
         "name": "Temperatura esterna"
@@ -199,11 +199,11 @@
           "description": "Facoltativo. Parte dell'energia proveniente dal fotovoltaico, in kWh."
         },
         "start_soc": {
-          "name": "Stato di carica all'inizio",
+          "name": "Livello di carica all'inizio",
           "description": "Facoltativo, in %."
         },
         "end_soc": {
-          "name": "Stato di carica alla fine",
+          "name": "Livello di carica alla fine",
           "description": "Facoltativo, in %."
         }
       }

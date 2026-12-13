@@ -56,13 +56,13 @@
         }
       },
       "meter": {
-        "title": "Compteur de la wallbox pour {vehicle}",
-        "description": "Facultatif. Avec le compteur d'énergie de la wallbox, un niveau de charge estimé continue d'augmenter pendant la recharge jusqu'à ce que l'app en signale un nouveau.",
+        "title": "Compteur de la borne murale pour {vehicle}",
+        "description": "Facultatif. Avec le compteur d'énergie de la borne murale, un niveau de charge estimé continue d'augmenter pendant la recharge jusqu'à ce que l'app en signale un nouveau.",
         "data": {
           "meter": "Compteur d'énergie"
         },
         "data_description": {
-          "meter": "Énergie totale de la wallbox en kWh ou Wh. Laisser vide pour aucun."
+          "meter": "Énergie totale de la borne murale en kWh ou Wh. Laisser vide pour aucun."
         }
       }
     }
@@ -164,7 +164,7 @@
   "services": {
     "report_charging": {
       "name": "Signaler une recharge",
-      "description": "Enregistre une recharge à la wallbox dans kWhere. L'app la fusionne avec une recharge qu'elle a enregistrée elle-même.",
+      "description": "Enregistre une recharge sur la borne murale dans kWhere. L'app la fusionne avec une recharge qu'elle a enregistrée elle-même.",
       "fields": {
         "config_entry_id": {
           "name": "Compte kWhere",
@@ -184,7 +184,7 @@
         },
         "energy_kwh": {
           "name": "Énergie",
-          "description": "Énergie selon le compteur de la wallbox, en kWh."
+          "description": "Énergie selon le compteur de la borne murale, en kWh."
         },
         "cost": {
           "name": "Coût",

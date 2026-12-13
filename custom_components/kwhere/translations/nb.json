@@ -56,13 +56,13 @@
         }
       },
       "meter": {
-        "title": "Laderboksmåler for {vehicle}",
-        "description": "Valgfritt. Med energimåleren til laderboksen fortsetter et beregnet ladenivå å telle under lading til appen melder et nytt.",
+        "title": "Ladermåler for {vehicle}",
+        "description": "Valgfritt. Med energimåleren til laderen fortsetter et beregnet ladenivå å telle under lading til appen melder et nytt.",
         "data": {
           "meter": "Energimåler"
         },
         "data_description": {
-          "meter": "Total energi fra laderboksen i kWh eller Wh. La stå tomt for ingen."
+          "meter": "Total energi fra laderen i kWh eller Wh. La stå tomt for ingen."
         }
       }
     }
@@ -164,7 +164,7 @@
   "services": {
     "report_charging": {
       "name": "Meld lading",
-      "description": "Lagrer en lading ved laderboksen i kWhere. Appen slår den sammen med en lading den har registrert selv.",
+      "description": "Lagrer en lading ved laderen i kWhere. Appen slår den sammen med en lading den har registrert selv.",
       "fields": {
         "config_entry_id": {
           "name": "kWhere-konto",
@@ -184,7 +184,7 @@
         },
         "energy_kwh": {
           "name": "Energi",
-          "description": "Energi fra laderboksmåleren i kWh."
+          "description": "Energi fra ladermåleren i kWh."
         },
         "cost": {
           "name": "Kostnad",

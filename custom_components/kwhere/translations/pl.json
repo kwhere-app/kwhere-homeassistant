@@ -91,7 +91,7 @@
         "name": "Źródło poziomu naładowania",
         "state": {
           "obd": "Adapter OBD",
-          "trip": "Obliczony z przejazdów",
+          "trip": "Obliczony z tras",
           "charging": "Z ładowania",
           "assumed": "Przyjęty"
         }
@@ -109,16 +109,16 @@
         "name": "Zużycie w tym tygodniu"
       },
       "last_trip_distance": {
-        "name": "Ostatni przejazd dystans"
+        "name": "Ostatnia trasa – dystans"
       },
       "last_trip_energy": {
-        "name": "Ostatni przejazd energia"
+        "name": "Ostatnia trasa – energia"
       },
       "last_trip_consumption": {
-        "name": "Ostatni przejazd zużycie"
+        "name": "Ostatnia trasa – zużycie"
       },
       "last_trip_end": {
-        "name": "Ostatni przejazd koniec"
+        "name": "Ostatnia trasa – koniec"
       },
       "last_charging_energy": {
         "name": "Ostatnie ładowanie energia"
@@ -135,16 +135,16 @@
     },
     "binary_sensor": {
       "recording": {
-        "name": "Nagrywanie przejazdu"
+        "name": "Nagrywanie trasy"
       }
     },
     "event": {
       "trip": {
-        "name": "Przejazd",
+        "name": "Trasa",
         "state_attributes": {
           "event_type": {
             "state": {
-              "trip_ended": "Przejazd zakończony"
+              "trip_ended": "Trasa zakończona"
             }
           }
         }

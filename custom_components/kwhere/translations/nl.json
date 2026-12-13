@@ -56,13 +56,13 @@
         }
       },
       "meter": {
-        "title": "Laadpaalmeter voor {vehicle}",
-        "description": "Optioneel. Met de energiemeter van de laadpaal telt een geschatte laadstand tijdens het laden door tot de app een nieuwe meldt.",
+        "title": "Wallboxmeter voor {vehicle}",
+        "description": "Optioneel. Met de energiemeter van de wallbox telt een geschat laadniveau tijdens het laden door tot de app een nieuw meldt.",
         "data": {
           "meter": "Energiemeter"
         },
         "data_description": {
-          "meter": "Totale energie van de laadpaal in kWh of Wh. Leeg laten voor geen."
+          "meter": "Totale energie van de wallbox in kWh of Wh. Leeg laten voor geen."
         }
       }
     }
@@ -70,10 +70,10 @@
   "entity": {
     "sensor": {
       "soc": {
-        "name": "Laadstand"
+        "name": "Laadniveau"
       },
       "soc_estimated": {
-        "name": "Laadstand (geschat)"
+        "name": "Laadniveau (geschat)"
       },
       "range": {
         "name": "Actieradius"
@@ -88,7 +88,7 @@
         "name": "Actieradius snelweg"
       },
       "soc_source": {
-        "name": "Bron van de laadstand",
+        "name": "Bron van het laadniveau",
         "state": {
           "obd": "OBD-adapter",
           "trip": "Berekend uit ritten",
@@ -97,7 +97,7 @@
         }
       },
       "soc_at": {
-        "name": "Tijdstip van de laadstand"
+        "name": "Tijdstip van het laadniveau"
       },
       "temperature": {
         "name": "Buitentemperatuur"
@@ -164,7 +164,7 @@
   "services": {
     "report_charging": {
       "name": "Laadsessie melden",
-      "description": "Slaat een laadsessie aan de laadpaal op in kWhere. De app voegt die samen met een laadsessie die ze zelf heeft opgenomen.",
+      "description": "Slaat een laadsessie aan de wallbox op in kWhere. De app voegt die samen met een laadsessie die ze zelf heeft opgenomen.",
       "fields": {
         "config_entry_id": {
           "name": "kWhere-account",
@@ -184,7 +184,7 @@
         },
         "energy_kwh": {
           "name": "Energie",
-          "description": "Energie volgens de laadpaalmeter in kWh."
+          "description": "Energie volgens de wallboxmeter in kWh."
         },
         "cost": {
           "name": "Kosten",
@@ -199,11 +199,11 @@
           "description": "Optioneel. Deel van de energie uit zonnepanelen, in kWh."
         },
         "start_soc": {
-          "name": "Laadstand bij begin",
+          "name": "Laadniveau bij begin",
           "description": "Optioneel, in %."
         },
         "end_soc": {
-          "name": "Laadstand bij einde",
+          "name": "Laadniveau bij einde",
           "description": "Optioneel, in %."
         }
       }
