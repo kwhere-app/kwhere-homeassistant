@@ -9,6 +9,7 @@ Needs **kWhere Premium**.
 ## Installation
 
 1. In HACS, search for **kWhere** and download it. Restart Home Assistant.
+   Not listed yet? In HACS open **⋮ → Custom repositories**, add `https://github.com/kwhere-app/kwhere-homeassistant` with type **Integration**.
 2. In the kWhere app, open **Menu → Settings → Home Assistant** and create a key for the integration.
 3. In Home Assistant, go to **Settings → Devices & services → Add integration → kWhere** and paste the key.
 
@@ -72,6 +73,7 @@ Ladestand, Reichweite, Fahrten und Ladevorgänge deines E-Autos aus der App [kWh
 ### Einrichtung
 
 1. In HACS nach **kWhere** suchen und herunterladen, Home Assistant neu starten.
+   Noch nicht gelistet? In HACS **⋮ → Benutzerdefinierte Repositories** öffnen und `https://github.com/kwhere-app/kwhere-homeassistant` mit Typ **Integration** hinzufügen.
 2. In der kWhere-App **Menü → Einstellungen → Home Assistant** öffnen und einen Schlüssel für die Integration erstellen.
 3. In Home Assistant **Einstellungen → Geräte & Dienste → Integration hinzufügen → kWhere** und den Schlüssel einfügen.
 
