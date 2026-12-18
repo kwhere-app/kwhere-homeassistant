@@ -8,8 +8,10 @@ Needs **kWhere Premium**.
 
 ## Installation
 
-1. In HACS, search for **kWhere** and download it. Restart Home Assistant.
-   Not listed yet? In HACS open **⋮ → Custom repositories**, add `https://github.com/kwhere-app/kwhere-homeassistant` with type **Integration**.
+1. In HACS, search for **kWhere** and download it, or use the button below. Restart Home Assistant.
+
+   [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=kwhere-app&repository=kwhere-homeassistant&category=integration)
+
 2. In the kWhere app, open **Menu → Settings → Home Assistant** and create a key for the integration.
 3. In Home Assistant, go to **Settings → Devices & services → Add integration → kWhere** and paste the key.
 
@@ -38,11 +40,11 @@ Stores a wallbox charging session in kWhere (start, end, energy, optionally cost
 
 ## Blueprints
 
-In [`blueprints/automation/kwhere`](blueprints/automation/kwhere):
+HACS does not install blueprints. Import them with one click (or from [`blueprints/automation/kwhere`](blueprints/automation/kwhere)):
 
-- **Report wallbox charging**: watches the wallbox and calls the action after each session.
-- **Charge to a target state of charge**: switches the wallbox off at the target.
-- **Reminder to plug in**: notifies your phone after a trip if the state of charge is low.
+- **Report wallbox charging**: watches the wallbox and calls the action after each session. [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.kwhere.app%2Fdownloads%2Fhome-assistant%2Fkwhere-integration-report-charging.yaml)
+- **Charge to a target state of charge**: switches the wallbox off at the target. [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.kwhere.app%2Fdownloads%2Fhome-assistant%2Fkwhere-integration-charge-to-target.yaml)
+- **Reminder to plug in**: notifies your phone after a trip if the state of charge is low. [Import](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.kwhere.app%2Fdownloads%2Fhome-assistant%2Fkwhere-integration-plug-in-reminder.yaml)
 
 ## Options
 
@@ -72,8 +74,7 @@ Ladestand, Reichweite, Fahrten und Ladevorgänge deines E-Autos aus der App [kWh
 
 ### Einrichtung
 
-1. In HACS nach **kWhere** suchen und herunterladen, Home Assistant neu starten.
-   Noch nicht gelistet? In HACS **⋮ → Benutzerdefinierte Repositories** öffnen und `https://github.com/kwhere-app/kwhere-homeassistant` mit Typ **Integration** hinzufügen.
+1. In HACS nach **kWhere** suchen und herunterladen (oder über den Knopf oben), Home Assistant neu starten.
 2. In der kWhere-App **Menü → Einstellungen → Home Assistant** öffnen und einen Schlüssel für die Integration erstellen.
 3. In Home Assistant **Einstellungen → Geräte & Dienste → Integration hinzufügen → kWhere** und den Schlüssel einfügen.
 
@@ -84,7 +85,7 @@ Jedes Auto erscheint als Gerät, sobald die App seinen Stand geteilt hat (etwa n
 - Sensoren für Ladestand (mit Quelle und Zeitpunkt), Reichweite (auch je Straßentyp), Außentemperatur, Woche, letzte Fahrt und letzte Ladung.
 - Binärsensor „Fahrt wird aufgezeichnet“, Event-Entitäten für neue Fahrten und Ladevorgänge.
 - Aktion `kwhere.report_charging`, um Ladevorgänge der Wallbox in kWhere zu speichern.
-- Blueprints: Wallbox-Ladevorgang melden, Laden bis Ziel-Ladestand, Erinnerung zum Anstecken.
+- Blueprints (installiert HACS nicht mit, Import per Klick): [Wallbox-Ladevorgang melden](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.kwhere.app%2Fdownloads%2Fhome-assistant%2Fkwhere-integration-report-charging.yaml), [Laden bis Ziel-Ladestand](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.kwhere.app%2Fdownloads%2Fhome-assistant%2Fkwhere-integration-charge-to-target.yaml), [Erinnerung zum Anstecken](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fwww.kwhere.app%2Fdownloads%2Fhome-assistant%2Fkwhere-integration-plug-in-reminder.yaml).
 - Optional ein Wallbox-Energiezähler je Auto für einen geschätzten Ladestand, der beim Laden weiterzählt.
 
 ### Datenschutz
