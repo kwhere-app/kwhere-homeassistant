@@ -5,7 +5,7 @@ from __future__ import annotations
 DOMAIN = "kwhere"
 DEFAULT_URL = "https://api.kwhere.app"
 APP_URL = "https://app.kwhere.app"
-HELP_URL = "https://www.kwhere.app/hilfe/widgets-und-auto/home-assistant/"
+HELP_URL = "https://www.kwhere.app/hilfe/home-assistant/integration-einrichten/"
 
 CONF_API_KEY = "api_key"
 CONF_URL = "url"

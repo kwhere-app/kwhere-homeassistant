@@ -76,7 +76,7 @@ While the key exists, the app uploads the latest state of your cars to the kWher
 
 ## Without this integration
 
-If you prefer a direct connection without the kWhere server, the app can also send to a Home Assistant webhook; a YAML package is available in the [kWhere help](https://www.kwhere.app/hilfe/widgets-und-auto/home-assistant/).
+If you prefer a direct connection without the kWhere server, the app can also send to a Home Assistant webhook; a YAML package is available in the [kWhere help](https://www.kwhere.app/hilfe/home-assistant/integration-einrichten/).
 
 ## Development
 
@@ -111,4 +111,4 @@ Jedes Auto erscheint als Gerät, sobald die App seinen Stand geteilt hat (etwa n
 
 ### Datenschutz
 
-Solange der Schlüssel besteht, lädt die App den letzten Stand deiner Autos auf den kWhere-Server: kein Verlauf, keine Standorte. Freigegebene Ladestationen (Kennung und Name) liegen nur dort, solange du sie teilst. Wer den Schlüssel widerruft, löscht ihn. Ohne Server geht es weiter über Webhook und YAML-Paket, siehe [Hilfe](https://www.kwhere.app/hilfe/widgets-und-auto/home-assistant/).
+Solange der Schlüssel besteht, lädt die App den letzten Stand deiner Autos auf den kWhere-Server: kein Verlauf, keine Standorte. Freigegebene Ladestationen (Kennung und Name) liegen nur dort, solange du sie teilst. Wer den Schlüssel widerruft, löscht ihn. Ohne Server geht es weiter über Webhook und YAML-Paket, siehe [Hilfe](https://www.kwhere.app/hilfe/home-assistant/integration-einrichten/).
