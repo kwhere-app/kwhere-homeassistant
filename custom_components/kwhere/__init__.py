@@ -10,7 +10,7 @@ from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.typing import ConfigType
 
 from .api import KWhereClient
-from .const import CONF_API_KEY, CONF_URL, DEFAULT_URL, DOMAIN, OPT_HIDDEN
+from .const import CONF_API_KEY, CONF_URL, DEFAULT_URL, DOMAIN, OPT_HIDDEN, STATION_PREFIX
 from .coordinator import KWhereConfigEntry, KWhereCoordinator
 from .services import async_setup_services
 
@@ -29,6 +29,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: KWhereConfigEntry) -> bo
     )
     coordinator = KWhereCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
+    # Stations must not hold up the setup: without them the vehicles still work.
+    await coordinator.stations.async_refresh()
     entry.runtime_data = coordinator
     _remove_hidden_devices(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
@@ -50,8 +52,14 @@ async def async_unload_entry(hass: HomeAssistant, entry: KWhereConfigEntry) -> b
 
 
 async def async_remove_config_entry_device(hass: HomeAssistant, entry: KWhereConfigEntry, device: DeviceEntry) -> bool:
-    """Lets the user delete a vehicle that kWhere no longer shares."""
-    return not any(
-        domain == DOMAIN and entry.runtime_data.vehicle(vehicle_id) is not None
-        for domain, vehicle_id in device.identifiers
-    )
+    """Lets the user delete a vehicle or charging station that kWhere no longer shares."""
+    coordinator = entry.runtime_data
+    for domain, ident in device.identifiers:
+        if domain != DOMAIN:
+            continue
+        if ident.startswith(STATION_PREFIX):
+            if coordinator.stations.station(ident.removeprefix(STATION_PREFIX)) is not None:
+                return False
+        elif coordinator.vehicle(ident) is not None:
+            return False
+    return True

@@ -1,33 +1,179 @@
 {
   "entity": {
     "sensor": {
-      "range": { "default": "mdi:map-marker-distance" },
-      "range_urban": { "default": "mdi:city" },
-      "range_rural": { "default": "mdi:pine-tree" },
-      "range_motorway": { "default": "mdi:highway" },
-      "soc_source": { "default": "mdi:information-outline" },
-      "soc_at": { "default": "mdi:clock-check-outline" },
-      "week_distance": { "default": "mdi:calendar-week" },
-      "week_consumption": { "default": "mdi:lightning-bolt-outline" },
-      "last_trip_distance": { "default": "mdi:map-marker-path" },
-      "last_trip_energy": { "default": "mdi:lightning-bolt" },
-      "last_trip_consumption": { "default": "mdi:gauge" },
-      "last_trip_end": { "default": "mdi:flag-checkered" },
-      "last_charging_energy": { "default": "mdi:ev-station" },
-      "last_charging_cost": { "default": "mdi:cash" },
-      "last_charging_end": { "default": "mdi:power-plug-outline" },
-      "charging_efficiency_ac": { "default": "mdi:transmission-tower" },
-      "soc_estimated": { "default": "mdi:battery-sync-outline" }
+      "range": {
+        "default": "mdi:map-marker-distance"
+      },
+      "range_urban": {
+        "default": "mdi:city"
+      },
+      "range_rural": {
+        "default": "mdi:pine-tree"
+      },
+      "range_motorway": {
+        "default": "mdi:highway"
+      },
+      "soc_source": {
+        "default": "mdi:information-outline"
+      },
+      "soc_at": {
+        "default": "mdi:clock-check-outline"
+      },
+      "week_distance": {
+        "default": "mdi:calendar-week"
+      },
+      "week_consumption": {
+        "default": "mdi:lightning-bolt-outline"
+      },
+      "last_trip_distance": {
+        "default": "mdi:map-marker-path"
+      },
+      "last_trip_energy": {
+        "default": "mdi:lightning-bolt"
+      },
+      "last_trip_consumption": {
+        "default": "mdi:gauge"
+      },
+      "last_trip_end": {
+        "default": "mdi:flag-checkered"
+      },
+      "last_charging_energy": {
+        "default": "mdi:ev-station"
+      },
+      "last_charging_cost": {
+        "default": "mdi:cash"
+      },
+      "last_charging_end": {
+        "default": "mdi:power-plug-outline"
+      },
+      "charging_efficiency_ac": {
+        "default": "mdi:transmission-tower"
+      },
+      "soc_estimated": {
+        "default": "mdi:battery-sync-outline"
+      },
+      "month_distance": {
+        "default": "mdi:calendar-month"
+      },
+      "month_consumption": {
+        "default": "mdi:lightning-bolt-outline"
+      },
+      "month_charged_energy": {
+        "default": "mdi:ev-station"
+      },
+      "month_charging_cost": {
+        "default": "mdi:cash"
+      },
+      "month_savings": {
+        "default": "mdi:piggy-bank-outline"
+      },
+      "month_home_share": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "year_distance": {
+        "default": "mdi:calendar"
+      },
+      "year_consumption": {
+        "default": "mdi:lightning-bolt-outline"
+      },
+      "year_charged_energy": {
+        "default": "mdi:ev-station"
+      },
+      "year_charging_cost": {
+        "default": "mdi:cash"
+      },
+      "year_savings": {
+        "default": "mdi:piggy-bank-outline"
+      },
+      "year_home_share": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "advice_soc": {
+        "default": "mdi:battery-arrow-up-outline"
+      },
+      "advice": {
+        "default": "mdi:battery-check-outline",
+        "state": {
+          "charge": "mdi:battery-charging-outline",
+          "too_far": "mdi:battery-alert-variant-outline"
+        }
+      },
+      "battery_health": {
+        "default": "mdi:battery-heart-variant"
+      },
+      "aux_battery_voltage": {
+        "default": "mdi:car-battery"
+      },
+      "next_reminder": {
+        "default": "mdi:bell-outline"
+      },
+      "station_available": {
+        "default": "mdi:ev-station"
+      },
+      "station_fast_available": {
+        "default": "mdi:lightning-bolt-circle"
+      },
+      "station_state": {
+        "default": "mdi:ev-station",
+        "state": {
+          "occupied": "mdi:ev-plug-type2",
+          "out_of_order": "mdi:power-plug-off-outline"
+        }
+      },
+      "station_load": {
+        "default": "mdi:chart-bar"
+      },
+      "station_free_from": {
+        "default": "mdi:clock-check-outline"
+      },
+      "station_price_ac": {
+        "default": "mdi:currency-eur"
+      },
+      "station_price_dc": {
+        "default": "mdi:currency-eur"
+      },
+      "station_updated": {
+        "default": "mdi:update"
+      }
     },
     "binary_sensor": {
-      "recording": { "default": "mdi:record-circle-outline", "state": { "on": "mdi:record-rec" } }
+      "recording": {
+        "default": "mdi:record-circle-outline",
+        "state": {
+          "on": "mdi:record-rec"
+        }
+      },
+      "reminder_due": {
+        "default": "mdi:bell-outline",
+        "state": {
+          "on": "mdi:bell-alert"
+        }
+      },
+      "tire_change": {
+        "default": "mdi:tire",
+        "state": {
+          "on": "mdi:snowflake-alert"
+        }
+      },
+      "station_free": {
+        "default": "mdi:ev-station",
+        "state": {
+          "off": "mdi:ev-plug-type2"
+        }
+      }
     },
     "event": {
-      "trip": { "default": "mdi:car-electric" },
-      "charging": { "default": "mdi:ev-plug-type2" }
+      "trip": {
+        "default": "mdi:car-electric"
+      },
+      "charging": {
+        "default": "mdi:ev-plug-type2"
+      }
     }
   },
   "services": {
-    "report_charging": { "service": "mdi:ev-station" }
+    "report_charging": {
+      "service": "mdi:ev-station"
+    }
   }
 }

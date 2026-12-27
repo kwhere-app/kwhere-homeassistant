@@ -42,6 +42,36 @@ PAYLOAD = {
                 "recording": False,
                 "charging_efficiency_ac": 0.9,
                 "week": {"distance_km": 182.4, "consumption_kwh_100km": 17.8},
+                "month": {
+                    "distance_km": 812.5,
+                    "consumption_kwh_100km": 16.9,
+                    "charged_kwh": 151.2,
+                    "charging_cost": 38.4,
+                    "savings": 61.7,
+                    "home_share_pct": 82,
+                    "currency": "EUR",
+                },
+                "year": {
+                    "distance_km": 14210,
+                    "consumption_kwh_100km": 17.2,
+                    "charged_kwh": 2650,
+                    "charging_cost": 702.1,
+                    "savings": 1104.9,
+                    "home_share_pct": 77,
+                    "currency": "EUR",
+                },
+                "advice": {"day": "2026-12-14", "needed_soc": 72, "verdict": "charge", "distance_km": 210},
+                "battery_health_pct": 94.5,
+                "aux_battery_v": 12.31,
+                "aux_battery_at": "2026-12-13T07:39:00Z",
+                "reminders": {
+                    "due": 1,
+                    "soon": 2,
+                    "next_title": "Tyre check",
+                    "next_date": "2026-12-20",
+                    "next_km": None,
+                },
+                "tire_change": "winter",
             },
             "last_trip": {
                 "id": "A1000000-0000-4000-8000-000000000001",
@@ -76,8 +106,64 @@ PAYLOAD = {
 }
 
 
+STATION_ID = "osm:node:123456"
+SLOW_ID = "ocm:98765"
+
+STATIONS = {
+    "stations": [
+        {
+            "id": STATION_ID,
+            "name": "Supermarket fast charger",
+            "found": True,
+            "operator": "Example Energy",
+            "points": 6,
+            "max_kw": 150,
+            "status": "live",
+            "state": "available",
+            "live": {
+                "available": 2,
+                "occupied": 3,
+                "reserved": 0,
+                "out_of_order": 1,
+                "unknown": 0,
+                "at": "2026-12-13T08:10:00Z",
+            },
+            "fast": {"available": 1, "total": 4},
+            "load": {
+                "now": 63,
+                "next_low_at": "2026-12-13T11:00:00Z",
+                "hours": [63, 58, 51, 44, 40, 41, 45, 52, 60, 66, 70, 61],
+            },
+            "prices": {
+                "ac": {"per_kwh": 0.49, "currency": "EUR", "list": True},
+                "dc": {"per_kwh": 0.69, "currency": "EUR", "per_min": 0.1, "list": True},
+            },
+        },
+        {
+            "id": SLOW_ID,
+            "name": "Town hall",
+            "found": True,
+            "operator": None,
+            "points": 2,
+            "max_kw": 22,
+            "status": "none",
+            "state": None,
+            "live": None,
+            "fast": None,
+            "load": None,
+            "prices": None,
+        },
+        {"id": "osm:node:404", "name": "Gone", "found": False},
+    ]
+}
+
+
 def payload() -> dict:
     return copy.deepcopy(PAYLOAD)
+
+
+def stations() -> dict:
+    return copy.deepcopy(STATIONS)
 
 
 @pytest.fixture(autouse=True)
@@ -100,11 +186,13 @@ def mock_api():
     with (
         patch.object(KWhereClient, "vehicles", autospec=True) as vehicles,
         patch.object(KWhereClient, "report_charging", autospec=True) as report,
+        patch.object(KWhereClient, "stations", autospec=True) as station_list,
         patch.object(KWhereClient, "events", events),
     ):
         vehicles.return_value = payload()
+        station_list.return_value = stations()
         report.return_value = {"id": "C2000000-0000-4000-8000-000000000002", "vehicle_id": VEHICLE_ID, "created": True}
-        yield SimpleNamespace(vehicles=vehicles, report=report, events=queue)
+        yield SimpleNamespace(vehicles=vehicles, report=report, stations=station_list, events=queue)
 
 
 @pytest.fixture

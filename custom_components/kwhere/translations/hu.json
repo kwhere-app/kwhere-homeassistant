@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "AC töltési hatásfok"
+      },
+      "month_distance": {
+        "name": "Távolság ebben a hónapban"
+      },
+      "month_consumption": {
+        "name": "Fogyasztás ebben a hónapban"
+      },
+      "month_charged_energy": {
+        "name": "Töltött energia ebben a hónapban"
+      },
+      "month_charging_cost": {
+        "name": "Töltési költség ebben a hónapban"
+      },
+      "month_savings": {
+        "name": "Megtakarítás ebben a hónapban"
+      },
+      "month_home_share": {
+        "name": "Otthoni töltés aránya ebben a hónapban"
+      },
+      "year_distance": {
+        "name": "Távolság idén"
+      },
+      "year_consumption": {
+        "name": "Fogyasztás idén"
+      },
+      "year_charged_energy": {
+        "name": "Töltött energia idén"
+      },
+      "year_charging_cost": {
+        "name": "Töltési költség idén"
+      },
+      "year_savings": {
+        "name": "Megtakarítás idén"
+      },
+      "year_home_share": {
+        "name": "Otthoni töltés aránya idén"
+      },
+      "advice_soc": {
+        "name": "Szükséges töltöttségi szint"
+      },
+      "advice": {
+        "name": "Töltési javaslat",
+        "state": {
+          "enough": "Elég",
+          "charge": "Tölts",
+          "too_far": "Túl messze egy töltéshez"
+        }
+      },
+      "battery_health": {
+        "name": "Akkumulátor állapota"
+      },
+      "aux_battery_voltage": {
+        "name": "12 V-os akkumulátor"
+      },
+      "next_reminder": {
+        "name": "Következő emlékeztető"
+      },
+      "station_available": {
+        "name": "Szabad töltőpontok"
+      },
+      "station_fast_available": {
+        "name": "Szabad gyorstöltők"
+      },
+      "station_state": {
+        "name": "Állapot",
+        "state": {
+          "available": "Szabad",
+          "occupied": "Foglalt",
+          "out_of_order": "Nem működik"
+        }
+      },
+      "station_load": {
+        "name": "Szokásos foglaltság"
+      },
+      "station_free_from": {
+        "name": "Általában szabad ettől"
+      },
+      "station_price_ac": {
+        "name": "Ár AC"
+      },
+      "station_price_dc": {
+        "name": "Ár DC"
+      },
+      "station_updated": {
+        "name": "Frissítve"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "Út rögzítése folyamatban"
+      },
+      "reminder_due": {
+        "name": "Esedékes emlékeztető"
+      },
+      "tire_change": {
+        "name": "Gumicsere javasolt"
+      },
+      "station_free": {
+        "name": "Szabad töltőpont"
       }
     },
     "event": {

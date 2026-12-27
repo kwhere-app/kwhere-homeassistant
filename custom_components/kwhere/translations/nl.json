@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "Laadrendement AC"
+      },
+      "month_distance": {
+        "name": "Afstand deze maand"
+      },
+      "month_consumption": {
+        "name": "Verbruik deze maand"
+      },
+      "month_charged_energy": {
+        "name": "Geladen deze maand"
+      },
+      "month_charging_cost": {
+        "name": "Laadkosten deze maand"
+      },
+      "month_savings": {
+        "name": "Besparing deze maand"
+      },
+      "month_home_share": {
+        "name": "Aandeel thuis geladen deze maand"
+      },
+      "year_distance": {
+        "name": "Afstand dit jaar"
+      },
+      "year_consumption": {
+        "name": "Verbruik dit jaar"
+      },
+      "year_charged_energy": {
+        "name": "Geladen dit jaar"
+      },
+      "year_charging_cost": {
+        "name": "Laadkosten dit jaar"
+      },
+      "year_savings": {
+        "name": "Besparing dit jaar"
+      },
+      "year_home_share": {
+        "name": "Aandeel thuis geladen dit jaar"
+      },
+      "advice_soc": {
+        "name": "Benodigd laadniveau"
+      },
+      "advice": {
+        "name": "Laadadvies",
+        "state": {
+          "enough": "Genoeg",
+          "charge": "Laden",
+          "too_far": "Te ver voor één lading"
+        }
+      },
+      "battery_health": {
+        "name": "Accuconditie"
+      },
+      "aux_battery_voltage": {
+        "name": "12V-accu"
+      },
+      "next_reminder": {
+        "name": "Volgende herinnering"
+      },
+      "station_available": {
+        "name": "Vrije laadpunten"
+      },
+      "station_fast_available": {
+        "name": "Vrije snelladers"
+      },
+      "station_state": {
+        "name": "Status",
+        "state": {
+          "available": "Vrij",
+          "occupied": "Bezet",
+          "out_of_order": "Buiten gebruik"
+        }
+      },
+      "station_load": {
+        "name": "Gebruikelijke bezetting"
+      },
+      "station_free_from": {
+        "name": "Meestal vrij vanaf"
+      },
+      "station_price_ac": {
+        "name": "Prijs AC"
+      },
+      "station_price_dc": {
+        "name": "Prijs DC"
+      },
+      "station_updated": {
+        "name": "Bijgewerkt"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "Rit wordt opgenomen"
+      },
+      "reminder_due": {
+        "name": "Herinnering verlopen"
+      },
+      "tire_change": {
+        "name": "Bandenwissel aangeraden"
+      },
+      "station_free": {
+        "name": "Laadpunt vrij"
       }
     },
     "event": {

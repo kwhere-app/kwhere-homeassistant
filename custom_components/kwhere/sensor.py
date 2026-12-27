@@ -1,4 +1,5 @@
-"""Sensors for state of charge, range, week and the last trip and charging session."""
+"""Sensors per vehicle (state of charge, range, week, month, year, last trip and charging session, advice, battery)
+and per shared charging station (free charge points, expected load, price)."""
 
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from homeassistant.components.sensor import (
 from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
+    UnitOfElectricPotential,
     UnitOfEnergy,
     UnitOfEnergyDistance,
     UnitOfLength,
@@ -27,9 +29,9 @@ from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.restore_state import ExtraStoredData, RestoreEntity
 from homeassistant.util import dt as dt_util
 
-from .const import OPT_METERS, SOC_SOURCES
-from .coordinator import KWhereConfigEntry, KWhereCoordinator
-from .entity import KWhereEntity, add_vehicle_entities, dig, number
+from .const import ADVICE_VERDICTS, FAST_KW, OPT_METERS, SOC_SOURCES, STATION_STATES
+from .coordinator import KWhereConfigEntry, KWhereCoordinator, KWhereStationCoordinator
+from .entity import KWhereEntity, KWhereStationEntity, add_station_entities, add_vehicle_entities, dig, number
 
 PARALLEL_UPDATES = 0
 
@@ -44,6 +46,7 @@ class KWhereSensorDescription(SensorEntityDescription):
 
     value_fn: Callable[[dict[str, Any]], Any]
     unit_fn: Callable[[dict[str, Any]], str | None] | None = None
+    attr_fn: Callable[[dict[str, Any]], dict[str, Any] | None] | None = None
 
 
 def _num(*path: str, scale: float = 1) -> Callable[[dict[str, Any]], float | None]:
@@ -173,6 +176,221 @@ SENSORS: tuple[KWhereSensorDescription, ...] = (
 )
 
 
+def _currency(*path: str) -> Callable[[dict[str, Any]], str | None]:
+    def read(data: dict[str, Any]) -> str | None:
+        value = dig(data, *path)
+        return value if isinstance(value, str) and value else None
+
+    return read
+
+
+def _choice(options: list[str], *path: str) -> Callable[[dict[str, Any]], str | None]:
+    def read(data: dict[str, Any]) -> str | None:
+        value = dig(data, *path)
+        return value if value in options else None
+
+    return read
+
+
+def _period_sensors(period: str, enabled: set[str]) -> tuple[KWhereSensorDescription, ...]:
+    """Month or year as in the app's review: distance, consumption, energy charged, cost, savings, home share."""
+    base = ("status", period)
+    return (
+        KWhereSensorDescription(
+            key=f"{period}_distance",
+            device_class=SensorDeviceClass.DISTANCE,
+            native_unit_of_measurement=UnitOfLength.KILOMETERS,
+            suggested_display_precision=0,
+            entity_registry_enabled_default="distance" in enabled,
+            value_fn=_num(*base, "distance_km"),
+        ),
+        KWhereSensorDescription(
+            key=f"{period}_consumption",
+            device_class=SensorDeviceClass.ENERGY_DISTANCE,
+            native_unit_of_measurement=UnitOfEnergyDistance.KILO_WATT_HOUR_PER_100_KM,
+            suggested_display_precision=1,
+            entity_registry_enabled_default="consumption" in enabled,
+            value_fn=_num(*base, "consumption_kwh_100km"),
+        ),
+        KWhereSensorDescription(
+            key=f"{period}_charged_energy",
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            suggested_display_precision=0,
+            entity_registry_enabled_default="charged_energy" in enabled,
+            value_fn=_num(*base, "charged_kwh"),
+        ),
+        KWhereSensorDescription(
+            key=f"{period}_charging_cost",
+            device_class=SensorDeviceClass.MONETARY,
+            suggested_display_precision=2,
+            entity_registry_enabled_default="charging_cost" in enabled,
+            value_fn=_num(*base, "charging_cost"),
+            unit_fn=_currency(*base, "currency"),
+        ),
+        KWhereSensorDescription(
+            key=f"{period}_savings",
+            device_class=SensorDeviceClass.MONETARY,
+            suggested_display_precision=2,
+            entity_registry_enabled_default="savings" in enabled,
+            value_fn=_num(*base, "savings"),
+            unit_fn=_currency(*base, "currency"),
+        ),
+        KWhereSensorDescription(
+            key=f"{period}_home_share",
+            native_unit_of_measurement=PERCENTAGE,
+            suggested_display_precision=0,
+            entity_registry_enabled_default="home_share" in enabled,
+            value_fn=_num(*base, "home_share_pct"),
+        ),
+    )
+
+
+def _reminder_attrs(vehicle: dict[str, Any]) -> dict[str, Any] | None:
+    reminders = dig(vehicle, "status", "reminders")
+    if not isinstance(reminders, dict):
+        return None
+    return {
+        "due_date": reminders.get("next_date"),
+        "km_left": number(reminders.get("next_km")),
+        "due": number(reminders.get("due")) or 0,
+        "soon": number(reminders.get("soon")) or 0,
+    }
+
+
+EXTRA_SENSORS: tuple[KWhereSensorDescription, ...] = (
+    *_period_sensors("month", {"distance", "charged_energy", "charging_cost", "savings"}),
+    *_period_sensors("year", {"distance", "savings"}),
+    KWhereSensorDescription(
+        key="advice_soc",
+        native_unit_of_measurement=PERCENTAGE,
+        suggested_display_precision=0,
+        value_fn=_num("status", "advice", "needed_soc"),
+        attr_fn=lambda v: (
+            {
+                "day": dig(v, "status", "advice", "day"),
+                "distance_km": number(dig(v, "status", "advice", "distance_km")),
+            }
+            if isinstance(dig(v, "status", "advice"), dict)
+            else None
+        ),
+    ),
+    KWhereSensorDescription(
+        key="advice",
+        device_class=SensorDeviceClass.ENUM,
+        options=ADVICE_VERDICTS,
+        value_fn=_choice(ADVICE_VERDICTS, "status", "advice", "verdict"),
+    ),
+    KWhereSensorDescription(
+        key="battery_health",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=_num("status", "battery_health_pct"),
+    ),
+    KWhereSensorDescription(
+        key="aux_battery_voltage",
+        device_class=SensorDeviceClass.VOLTAGE,
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
+        value_fn=_num("status", "aux_battery_v"),
+        attr_fn=lambda v: {"measured_at": a} if isinstance(a := dig(v, "status", "aux_battery_at"), str) else None,
+    ),
+    KWhereSensorDescription(
+        key="next_reminder",
+        value_fn=lambda v: t if isinstance(t := dig(v, "status", "reminders", "next_title"), str) and t else None,
+        attr_fn=_reminder_attrs,
+    ),
+)
+
+
+@dataclass(frozen=True, kw_only=True)
+class KWhereStationSensorDescription(SensorEntityDescription):
+    """How to read one value from a shared charging station."""
+
+    value_fn: Callable[[dict[str, Any]], Any]
+    unit_fn: Callable[[dict[str, Any]], str | None] | None = None
+    attr_fn: Callable[[dict[str, Any]], dict[str, Any] | None] | None = None
+    exists_fn: Callable[[dict[str, Any]], bool] = lambda _station: True
+
+
+def _price_unit(current: str) -> Callable[[dict[str, Any]], str | None]:
+    def read(station: dict[str, Any]) -> str | None:
+        currency = dig(station, "prices", current, "currency")
+        return f"{currency}/kWh" if isinstance(currency, str) and currency else None
+
+    return read
+
+
+def _live_attrs(station: dict[str, Any]) -> dict[str, Any] | None:
+    live = station.get("live")
+    if not isinstance(live, dict):
+        return {"total": number(station.get("points"))}
+    return {
+        "total": number(station.get("points")),
+        "occupied": number(live.get("occupied")),
+        "reserved": number(live.get("reserved")),
+        "out_of_order": number(live.get("out_of_order")),
+    }
+
+
+STATION_SENSORS: tuple[KWhereStationSensorDescription, ...] = (
+    KWhereStationSensorDescription(
+        key="station_available",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=_num("live", "available"),
+        attr_fn=_live_attrs,
+    ),
+    KWhereStationSensorDescription(
+        key="station_fast_available",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=_num("fast", "available"),
+        attr_fn=lambda s: {"total": number(dig(s, "fast", "total"))},
+        exists_fn=lambda s: (number(s.get("max_kw")) or 0) >= FAST_KW,
+    ),
+    KWhereStationSensorDescription(
+        key="station_state",
+        device_class=SensorDeviceClass.ENUM,
+        options=STATION_STATES,
+        value_fn=_choice(STATION_STATES, "state"),
+    ),
+    KWhereStationSensorDescription(
+        key="station_load",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=_num("load", "now"),
+        attr_fn=lambda s: {"next_hours": h} if isinstance(h := dig(s, "load", "hours"), list) else None,
+    ),
+    KWhereStationSensorDescription(
+        key="station_free_from",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value_fn=lambda s: _time(dig(s, "load", "next_low_at")),
+    ),
+    KWhereStationSensorDescription(
+        key="station_price_ac",
+        suggested_display_precision=2,
+        value_fn=_num("prices", "ac", "per_kwh"),
+        unit_fn=_price_unit("ac"),
+        exists_fn=lambda s: isinstance(dig(s, "prices", "ac"), dict),
+    ),
+    KWhereStationSensorDescription(
+        key="station_price_dc",
+        suggested_display_precision=2,
+        value_fn=_num("prices", "dc", "per_kwh"),
+        unit_fn=_price_unit("dc"),
+        exists_fn=lambda s: isinstance(dig(s, "prices", "dc"), dict),
+    ),
+    KWhereStationSensorDescription(
+        key="station_updated",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda s: _time(dig(s, "live", "at")),
+    ),
+)
+
+
 async def async_setup_entry(
     hass: HomeAssistant, entry: KWhereConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
@@ -180,12 +398,22 @@ async def async_setup_entry(
     meters: dict[str, str] = entry.options.get(OPT_METERS, {})
 
     def build(vehicle_id: str) -> list:
-        entities: list = [KWhereSensor(coordinator, vehicle_id, description) for description in SENSORS]
+        entities: list = [
+            KWhereSensor(coordinator, vehicle_id, description) for description in (*SENSORS, *EXTRA_SENSORS)
+        ]
         if meter := meters.get(vehicle_id):
             entities.append(KWhereEstimatedSoc(coordinator, vehicle_id, meter))
         return entities
 
+    def build_station(station_id: str, station: dict[str, Any]) -> list:
+        return [
+            KWhereStationSensor(coordinator.stations, station_id, description)
+            for description in STATION_SENSORS
+            if description.exists_fn(station)
+        ]
+
     add_vehicle_entities(entry, async_add_entities, build)
+    add_station_entities(entry, async_add_entities, build_station)
 
 
 class KWhereSensor(KWhereEntity, SensorEntity):
@@ -206,6 +434,40 @@ class KWhereSensor(KWhereEntity, SensorEntity):
         if self.entity_description.unit_fn:
             return self.entity_description.unit_fn(self.vehicle)
         return super().native_unit_of_measurement
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        if self.entity_description.attr_fn:
+            return self.entity_description.attr_fn(self.vehicle)
+        return None
+
+
+class KWhereStationSensor(KWhereStationEntity, SensorEntity):
+    """One value of a shared charging station."""
+
+    entity_description: KWhereStationSensorDescription
+
+    def __init__(
+        self, coordinator: KWhereStationCoordinator, station_id: str, description: KWhereStationSensorDescription
+    ) -> None:
+        super().__init__(coordinator, station_id, description.key)
+        self.entity_description = description
+
+    @property
+    def native_value(self) -> Any:
+        return self.entity_description.value_fn(self.station)
+
+    @property
+    def native_unit_of_measurement(self) -> str | None:
+        if self.entity_description.unit_fn:
+            return self.entity_description.unit_fn(self.station)
+        return super().native_unit_of_measurement
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        if self.entity_description.attr_fn:
+            return self.entity_description.attr_fn(self.station)
+        return None
 
 
 @dataclass

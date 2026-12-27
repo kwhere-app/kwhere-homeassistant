@@ -1,4 +1,4 @@
-"""One device per vehicle."""
+"""One device per vehicle and one per shared charging station."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import APP_URL, DOMAIN, OPT_HIDDEN
-from .coordinator import KWhereConfigEntry, KWhereCoordinator
+from .const import APP_URL, DOMAIN, OPT_HIDDEN, STATION_PREFIX
+from .coordinator import KWhereConfigEntry, KWhereCoordinator, KWhereStationCoordinator
 
 
 class KWhereEntity(CoordinatorEntity[KWhereCoordinator]):
@@ -64,6 +64,57 @@ def add_vehicle_entities(
                 continue
             known.add(vehicle_id)
             fresh.extend(build(vehicle_id))
+        if fresh:
+            async_add_entities(fresh)
+
+    _sync()
+    entry.async_on_unload(coordinator.async_add_listener(_sync))
+
+
+class KWhereStationEntity(CoordinatorEntity[KWhereStationCoordinator]):
+    """A value of one charging station the kWhere app shares (live occupancy, expected load, price)."""
+
+    _attr_has_entity_name = True
+
+    def __init__(self, coordinator: KWhereStationCoordinator, station_id: str, key: str) -> None:
+        super().__init__(coordinator)
+        self.station_id = station_id
+        self._attr_unique_id = f"{STATION_PREFIX}{station_id}_{key}"
+        self._attr_translation_key = key
+        station = coordinator.station(station_id) or {}
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, f"{STATION_PREFIX}{station_id}")},
+            name=station.get("name") or station_id,
+            manufacturer=station.get("operator") or "kWhere",
+            configuration_url=APP_URL,
+        )
+
+    @property
+    def station(self) -> dict[str, Any]:
+        return self.coordinator.station(self.station_id) or {}
+
+    @property
+    def available(self) -> bool:
+        return super().available and bool(self.station.get("found"))
+
+
+def add_station_entities(
+    entry: KWhereConfigEntry,
+    async_add_entities: Callable[[Iterable[Entity]], None],
+    build: Callable[[str, dict[str, Any]], list[Entity]],
+) -> None:
+    """Adds entities for the shared stations there are now and for the ones the app shares later."""
+    coordinator = entry.runtime_data.stations
+    known: set[str] = set()
+
+    @callback
+    def _sync() -> None:
+        fresh: list[Entity] = []
+        for station_id, station in (coordinator.data or {}).items():
+            if station_id in known or not station.get("found"):
+                continue
+            known.add(station_id)
+            fresh.extend(build(station_id, station))
         if fresh:
             async_add_entities(fresh)
 

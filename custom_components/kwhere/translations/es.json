@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "Eficiencia de carga AC"
+      },
+      "month_distance": {
+        "name": "Distancia este mes"
+      },
+      "month_consumption": {
+        "name": "Consumo este mes"
+      },
+      "month_charged_energy": {
+        "name": "Energía cargada este mes"
+      },
+      "month_charging_cost": {
+        "name": "Coste de carga este mes"
+      },
+      "month_savings": {
+        "name": "Ahorro este mes"
+      },
+      "month_home_share": {
+        "name": "Parte cargada en casa este mes"
+      },
+      "year_distance": {
+        "name": "Distancia este año"
+      },
+      "year_consumption": {
+        "name": "Consumo este año"
+      },
+      "year_charged_energy": {
+        "name": "Energía cargada este año"
+      },
+      "year_charging_cost": {
+        "name": "Coste de carga este año"
+      },
+      "year_savings": {
+        "name": "Ahorro este año"
+      },
+      "year_home_share": {
+        "name": "Parte cargada en casa este año"
+      },
+      "advice_soc": {
+        "name": "Nivel de carga necesario"
+      },
+      "advice": {
+        "name": "Recomendación de carga",
+        "state": {
+          "enough": "Suficiente",
+          "charge": "Cargar",
+          "too_far": "Demasiado lejos para una carga"
+        }
+      },
+      "battery_health": {
+        "name": "Estado de la batería"
+      },
+      "aux_battery_voltage": {
+        "name": "Batería de 12 V"
+      },
+      "next_reminder": {
+        "name": "Próximo recordatorio"
+      },
+      "station_available": {
+        "name": "Puntos de carga libres"
+      },
+      "station_fast_available": {
+        "name": "Cargadores rápidos libres"
+      },
+      "station_state": {
+        "name": "Estado",
+        "state": {
+          "available": "Libre",
+          "occupied": "Ocupada",
+          "out_of_order": "Fuera de servicio"
+        }
+      },
+      "station_load": {
+        "name": "Ocupación habitual"
+      },
+      "station_free_from": {
+        "name": "Normalmente libre desde"
+      },
+      "station_price_ac": {
+        "name": "Precio AC"
+      },
+      "station_price_dc": {
+        "name": "Precio DC"
+      },
+      "station_updated": {
+        "name": "Actualizado"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "Grabando trayecto"
+      },
+      "reminder_due": {
+        "name": "Recordatorio vencido"
+      },
+      "tire_change": {
+        "name": "Cambio de neumáticos recomendado"
+      },
+      "station_free": {
+        "name": "Punto de carga libre"
       }
     },
     "event": {

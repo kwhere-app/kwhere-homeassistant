@@ -3,7 +3,8 @@ blueprint:
   description: >
     Switches the wallbox off as soon as the car reaches the target state of charge. Choose the kWhere sensor
     "State of charge (estimated)", which keeps counting with the wallbox meter while charging (set the meter in the
-    options of the kWhere integration).
+    options of the kWhere integration). Optionally choose a sensor that sets the target, for example the kWhere
+    sensor "Needed state of charge": the fixed target is used while that sensor has no value.
   domain: automation
   source_url: https://www.kwhere.app/downloads/home-assistant/kwhere-integration-charge-to-target.yaml
   input:
@@ -23,6 +24,15 @@ blueprint:
           max: 100
           step: 5
           unit_of_measurement: "%"
+    target_sensor:
+      name: Target from sensor (optional)
+      description: >
+        Takes the target from this sensor, for example "Needed state of charge". Leave empty to always use the fixed
+        target.
+      default: ""
+      selector:
+        entity:
+          domain: sensor
     charger:
       name: Wallbox switch
       description: Switch that turns charging on and off.
@@ -32,10 +42,22 @@ blueprint:
 
 mode: single
 
+trigger_variables:
+  soc_entity: !input soc_sensor
+  fixed_target: !input target
+  target_entity: !input target_sensor
+
+variables:
+  soc_entity: !input soc_sensor
+  fixed_target: !input target
+  target_entity: !input target_sensor
+
 triggers:
-  - trigger: numeric_state
-    entity_id: !input soc_sensor
-    above: !input target
+  - trigger: template
+    value_template: >
+      {% set from_sensor = states(target_entity) | float(none) if target_entity else none %}
+      {% set goal = [from_sensor, 100] | min if from_sensor is number else fixed_target | float %}
+      {{ states(soc_entity) | float(-1) > goal }}
   - trigger: state
     entity_id: !input charger
     to: "on"
@@ -44,9 +66,11 @@ conditions:
   - condition: state
     entity_id: !input charger
     state: "on"
-  - condition: numeric_state
-    entity_id: !input soc_sensor
-    above: !input target
+  - condition: template
+    value_template: >
+      {% set from_sensor = states(target_entity) | float(none) if target_entity else none %}
+      {% set goal = [from_sensor, 100] | min if from_sensor is number else fixed_target | float %}
+      {{ states(soc_entity) | float(-1) > goal }}
 
 actions:
   - action: switch.turn_off

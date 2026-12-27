@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "Laddverkningsgrad AC"
+      },
+      "month_distance": {
+        "name": "Sträcka denna månad"
+      },
+      "month_consumption": {
+        "name": "Förbrukning denna månad"
+      },
+      "month_charged_energy": {
+        "name": "Laddat denna månad"
+      },
+      "month_charging_cost": {
+        "name": "Laddkostnad denna månad"
+      },
+      "month_savings": {
+        "name": "Besparing denna månad"
+      },
+      "month_home_share": {
+        "name": "Andel laddat hemma denna månad"
+      },
+      "year_distance": {
+        "name": "Sträcka i år"
+      },
+      "year_consumption": {
+        "name": "Förbrukning i år"
+      },
+      "year_charged_energy": {
+        "name": "Laddat i år"
+      },
+      "year_charging_cost": {
+        "name": "Laddkostnad i år"
+      },
+      "year_savings": {
+        "name": "Besparing i år"
+      },
+      "year_home_share": {
+        "name": "Andel laddat hemma i år"
+      },
+      "advice_soc": {
+        "name": "Laddnivå som behövs"
+      },
+      "advice": {
+        "name": "Laddråd",
+        "state": {
+          "enough": "Räcker",
+          "charge": "Ladda",
+          "too_far": "För långt för en laddning"
+        }
+      },
+      "battery_health": {
+        "name": "Batterihälsa"
+      },
+      "aux_battery_voltage": {
+        "name": "12 V-batteri"
+      },
+      "next_reminder": {
+        "name": "Nästa påminnelse"
+      },
+      "station_available": {
+        "name": "Lediga laddpunkter"
+      },
+      "station_fast_available": {
+        "name": "Lediga snabbladdare"
+      },
+      "station_state": {
+        "name": "Status",
+        "state": {
+          "available": "Ledig",
+          "occupied": "Upptagen",
+          "out_of_order": "Ur funktion"
+        }
+      },
+      "station_load": {
+        "name": "Vanlig beläggning"
+      },
+      "station_free_from": {
+        "name": "Oftast ledig från"
+      },
+      "station_price_ac": {
+        "name": "Pris AC"
+      },
+      "station_price_dc": {
+        "name": "Pris DC"
+      },
+      "station_updated": {
+        "name": "Uppdaterad"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "Resa spelas in"
+      },
+      "reminder_due": {
+        "name": "Påminnelse förfallen"
+      },
+      "tire_change": {
+        "name": "Däckbyte rekommenderas"
+      },
+      "station_free": {
+        "name": "Laddpunkt ledig"
       }
     },
     "event": {

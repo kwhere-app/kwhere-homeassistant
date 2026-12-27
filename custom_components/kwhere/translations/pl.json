@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "Sprawność ładowania AC"
+      },
+      "month_distance": {
+        "name": "Dystans w tym miesiącu"
+      },
+      "month_consumption": {
+        "name": "Zużycie w tym miesiącu"
+      },
+      "month_charged_energy": {
+        "name": "Energia naładowana w tym miesiącu"
+      },
+      "month_charging_cost": {
+        "name": "Koszt ładowania w tym miesiącu"
+      },
+      "month_savings": {
+        "name": "Oszczędności w tym miesiącu"
+      },
+      "month_home_share": {
+        "name": "Udział ładowania w domu w tym miesiącu"
+      },
+      "year_distance": {
+        "name": "Dystans w tym roku"
+      },
+      "year_consumption": {
+        "name": "Zużycie w tym roku"
+      },
+      "year_charged_energy": {
+        "name": "Energia naładowana w tym roku"
+      },
+      "year_charging_cost": {
+        "name": "Koszt ładowania w tym roku"
+      },
+      "year_savings": {
+        "name": "Oszczędności w tym roku"
+      },
+      "year_home_share": {
+        "name": "Udział ładowania w domu w tym roku"
+      },
+      "advice_soc": {
+        "name": "Potrzebny poziom naładowania"
+      },
+      "advice": {
+        "name": "Zalecenie ładowania",
+        "state": {
+          "enough": "Wystarczy",
+          "charge": "Naładuj",
+          "too_far": "Za daleko na jedno ładowanie"
+        }
+      },
+      "battery_health": {
+        "name": "Stan akumulatora"
+      },
+      "aux_battery_voltage": {
+        "name": "Akumulator 12 V"
+      },
+      "next_reminder": {
+        "name": "Następne przypomnienie"
+      },
+      "station_available": {
+        "name": "Wolne punkty ładowania"
+      },
+      "station_fast_available": {
+        "name": "Wolne szybkie ładowarki"
+      },
+      "station_state": {
+        "name": "Stan",
+        "state": {
+          "available": "Wolna",
+          "occupied": "Zajęta",
+          "out_of_order": "Nieczynna"
+        }
+      },
+      "station_load": {
+        "name": "Typowe obłożenie"
+      },
+      "station_free_from": {
+        "name": "Zwykle wolna od"
+      },
+      "station_price_ac": {
+        "name": "Cena AC"
+      },
+      "station_price_dc": {
+        "name": "Cena DC"
+      },
+      "station_updated": {
+        "name": "Zaktualizowano"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "Nagrywanie trasy"
+      },
+      "reminder_due": {
+        "name": "Przypomnienie zaległe"
+      },
+      "tire_change": {
+        "name": "Zalecana wymiana opon"
+      },
+      "station_free": {
+        "name": "Wolny punkt ładowania"
       }
     },
     "event": {

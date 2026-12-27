@@ -109,6 +109,10 @@ class KWhereClient:
         """`{account_id, vehicles: [{id, name, battery_net_kwh, status, last_trip, last_charging, updated_at}]}`."""
         return await self._request("GET", "/v1/integration/vehicles")
 
+    async def stations(self) -> dict[str, Any]:
+        """Charging stations the app shares: `{stations: [{id, name, found, state, live, fast, load, prices, ...}]}`."""
+        return await self._request("GET", "/v1/integration/stations")
+
     async def report_charging(
         self,
         *,
@@ -136,7 +140,7 @@ class KWhereClient:
         return await self._request("POST", "/v1/integrations/charging", body)
 
     def events(self) -> AsyncIterator[tuple[str, dict[str, Any]]]:
-        """Server-sent events: ready, live, trip_ended, charging_saved, vehicles_changed."""
+        """Server-sent events: ready, live, trip_ended, charging_saved, vehicles_changed, stations_changed."""
         return self._events()
 
     async def _events(self) -> AsyncIterator[tuple[str, dict[str, Any]]]:

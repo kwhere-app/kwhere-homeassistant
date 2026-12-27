@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "Rendement de charge AC"
+      },
+      "month_distance": {
+        "name": "Distance ce mois-ci"
+      },
+      "month_consumption": {
+        "name": "Consommation ce mois-ci"
+      },
+      "month_charged_energy": {
+        "name": "Énergie rechargée ce mois-ci"
+      },
+      "month_charging_cost": {
+        "name": "Coût de recharge ce mois-ci"
+      },
+      "month_savings": {
+        "name": "Économies ce mois-ci"
+      },
+      "month_home_share": {
+        "name": "Part rechargée à domicile ce mois-ci"
+      },
+      "year_distance": {
+        "name": "Distance cette année"
+      },
+      "year_consumption": {
+        "name": "Consommation cette année"
+      },
+      "year_charged_energy": {
+        "name": "Énergie rechargée cette année"
+      },
+      "year_charging_cost": {
+        "name": "Coût de recharge cette année"
+      },
+      "year_savings": {
+        "name": "Économies cette année"
+      },
+      "year_home_share": {
+        "name": "Part rechargée à domicile cette année"
+      },
+      "advice_soc": {
+        "name": "Niveau de charge nécessaire"
+      },
+      "advice": {
+        "name": "Conseil de recharge",
+        "state": {
+          "enough": "Suffisant",
+          "charge": "Recharger",
+          "too_far": "Trop loin pour une recharge"
+        }
+      },
+      "battery_health": {
+        "name": "État de la batterie"
+      },
+      "aux_battery_voltage": {
+        "name": "Batterie 12 V"
+      },
+      "next_reminder": {
+        "name": "Prochain rappel"
+      },
+      "station_available": {
+        "name": "Points de charge libres"
+      },
+      "station_fast_available": {
+        "name": "Chargeurs rapides libres"
+      },
+      "station_state": {
+        "name": "État",
+        "state": {
+          "available": "Libre",
+          "occupied": "Occupée",
+          "out_of_order": "Hors service"
+        }
+      },
+      "station_load": {
+        "name": "Affluence habituelle"
+      },
+      "station_free_from": {
+        "name": "Généralement libre à partir de"
+      },
+      "station_price_ac": {
+        "name": "Prix AC"
+      },
+      "station_price_dc": {
+        "name": "Prix DC"
+      },
+      "station_updated": {
+        "name": "Mis à jour"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "Trajet en cours d'enregistrement"
+      },
+      "reminder_due": {
+        "name": "Rappel échu"
+      },
+      "tire_change": {
+        "name": "Changement de pneus conseillé"
+      },
+      "station_free": {
+        "name": "Point de charge libre"
       }
     },
     "event": {

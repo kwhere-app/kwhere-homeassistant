@@ -131,11 +131,105 @@
       },
       "charging_efficiency_ac": {
         "name": "Eficiência de carregamento AC"
+      },
+      "month_distance": {
+        "name": "Distância este mês"
+      },
+      "month_consumption": {
+        "name": "Consumo este mês"
+      },
+      "month_charged_energy": {
+        "name": "Energia carregada este mês"
+      },
+      "month_charging_cost": {
+        "name": "Custo de carregamento este mês"
+      },
+      "month_savings": {
+        "name": "Poupança este mês"
+      },
+      "month_home_share": {
+        "name": "Parte carregada em casa este mês"
+      },
+      "year_distance": {
+        "name": "Distância este ano"
+      },
+      "year_consumption": {
+        "name": "Consumo este ano"
+      },
+      "year_charged_energy": {
+        "name": "Energia carregada este ano"
+      },
+      "year_charging_cost": {
+        "name": "Custo de carregamento este ano"
+      },
+      "year_savings": {
+        "name": "Poupança este ano"
+      },
+      "year_home_share": {
+        "name": "Parte carregada em casa este ano"
+      },
+      "advice_soc": {
+        "name": "Nível de carga necessário"
+      },
+      "advice": {
+        "name": "Recomendação de carregamento",
+        "state": {
+          "enough": "Chega",
+          "charge": "Carregar",
+          "too_far": "Demasiado longe para um carregamento"
+        }
+      },
+      "battery_health": {
+        "name": "Estado da bateria"
+      },
+      "aux_battery_voltage": {
+        "name": "Bateria de 12 V"
+      },
+      "next_reminder": {
+        "name": "Próximo lembrete"
+      },
+      "station_available": {
+        "name": "Pontos de carregamento livres"
+      },
+      "station_fast_available": {
+        "name": "Carregadores rápidos livres"
+      },
+      "station_state": {
+        "name": "Estado",
+        "state": {
+          "available": "Livre",
+          "occupied": "Ocupado",
+          "out_of_order": "Fora de serviço"
+        }
+      },
+      "station_load": {
+        "name": "Ocupação habitual"
+      },
+      "station_free_from": {
+        "name": "Normalmente livre a partir de"
+      },
+      "station_price_ac": {
+        "name": "Preço AC"
+      },
+      "station_price_dc": {
+        "name": "Preço DC"
+      },
+      "station_updated": {
+        "name": "Atualizado"
       }
     },
     "binary_sensor": {
       "recording": {
         "name": "A gravar viagem"
+      },
+      "reminder_due": {
+        "name": "Lembrete vencido"
+      },
+      "tire_change": {
+        "name": "Mudança de pneus recomendada"
+      },
+      "station_free": {
+        "name": "Ponto de carregamento livre"
       }
     },
     "event": {
