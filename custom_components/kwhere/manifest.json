@@ -1,6 +1,10 @@
 {
   "domain": "kwhere",
   "name": "kWhere",
+  "categories": [
+    "vehicles_transport.cars_evs",
+    "energy.ev_charging"
+  ],
   "codeowners": [
     "@baumstammlektion3"
   ],
